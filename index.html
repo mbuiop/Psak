@@ -1,88 +1,434 @@
-<!doctype html>
-<html lang="fa" dir="rtl">
-<head>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light" style="color-scheme: light;"><head><!-- frame-runtime --><!-- /frame-runtime -->
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Crypto Radar Pro — رادار هوشمند تحلیل کریپتو</title>
-<link rel="stylesheet" href="styles.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>هوش مصنوعی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#151a23;--mute:#6b7280;--line:#e5e7eb;--me:#e9edf3;--meT:#151a23;--acc:#0f766e;--accT:#fff;--danger:#c0392b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--card:#171b24;--ink:#e8ebf2;--mute:#8b93a5;--line:#262c3a;--me:#222a3a;--meT:#e8ebf2;--acc:#2dd4bf;--accT:#06201d;--danger:#ff7b6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1218;--card:#171b24;--ink:#e8ebf2;--mute:#8b93a5;--line:#262c3a;--me:#222a3a;--meT:#e8ebf2;--acc:#2dd4bf;--accT:#06201d;--danger:#ff7b6b;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;touch-action:manipulation;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif;font-size:15px;line-height:1.7;display:flex;flex-direction:column;overflow:hidden}
+header{background:var(--bg);padding:10px 16px 0}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+body[data-mode="user"] header{padding-bottom:10px}
+body[data-mode="user"] .hd{margin:0}
+.av{width:38px;height:38px;border-radius:50%;background:var(--acc);color:var(--accT);display:grid;place-items:center;font-weight:800;flex:none}
+h1{font-size:15px;margin:0;line-height:1.3}
+.onl{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:5px}
+.onl:before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e}
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font:inherit;font-weight:600;padding:4px 12px;cursor:pointer;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-color:var(--acc)}
+.badge{background:var(--acc);color:var(--accT);border-radius:9px;font-size:11px;padding:0 6px;margin-right:4px}
+.tgrow{display:flex;align-items:center;gap:8px;padding:6px 0 8px}.tgrow label{white-space:nowrap;font-weight:600;font-size:13px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+.view{display:none;flex:1;min-height:0;flex-direction:column}
+.view.on{display:flex}
+body[data-mode="user"] .adm{display:none!important}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 4px;max-width:720px;width:100%;margin:0 auto;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}#chips:empty{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:6px 14px;border-radius:20px;cursor:pointer}
+.chip.on{background:var(--acc);color:var(--accT);border-color:var(--acc)}
+#log{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:16px;max-width:720px;width:100%;margin:0 auto}
+.m{white-space:pre-wrap;word-wrap:break-word;animation:in .25s ease}
+.m.me{align-self:flex-start;max-width:82%;background:var(--me);color:var(--meT);padding:10px 15px;border-radius:20px 20px 6px 20px}
+.m.bot{align-self:stretch;padding:2px;line-height:1.95}
+.sys{align-self:center;color:var(--mute);font-size:12.5px}
+.typing{display:flex;gap:5px;padding:12px 2px!important}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:bn 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bn{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-4px)}}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ad{display:block;position:relative;margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;white-space:normal}
+.ad em{position:absolute;top:10px;left:12px;font-style:normal;font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:0 6px}
+.ad b{display:block;color:var(--acc);font-weight:800;padding-left:44px;line-height:1.7}
+.ad span{display:block;font-size:13px;color:var(--mute);margin-top:2px;line-height:1.7}
+.ad:active{transform:scale(.99)}
+.bar{display:flex;gap:8px;align-self:center;width:calc(100% - 24px);max-width:696px;margin:4px 0 10px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:0 2px 14px rgba(0,0,0,.06);align-items:center}
+.bar:focus-within{border-color:var(--acc)}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;width:100%}
+.bar input{flex:1;border:0;background:none}.bar input:focus-visible{outline:none}
+.btn{border:0;font:inherit;font-weight:600;background:var(--acc);color:var(--accT);padding:8px 16px;border-radius:12px;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn.red{background:none;color:var(--danger);border:1px solid var(--danger)}
+.btn:disabled{opacity:.5}
+#send{width:42px;height:42px;border-radius:50%;padding:0;display:grid;place-items:center;flex:none}
+#send svg{width:20px;height:20px}
+.panel{overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.form{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+label{font-weight:600;font-size:13px}
+small,.mute{color:var(--mute);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;gap:8px;justify-content:space-between;margin-bottom:8px}
+.item.col{flex-direction:column}
+.item b{font-size:13px;color:var(--mute);font-weight:600}
+.item p{margin:0;word-break:break-word}
+.lnk{border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;padding:0 4px;text-decoration:underline}.lnk.red{color:var(--danger)}
+.empty{text-align:center;color:var(--mute);padding:20px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+summary{cursor:pointer;font-weight:600}
+#cn{display:grid;gap:6px;grid-template-columns:1fr 1fr}
+#toast{position:fixed;bottom:calc(70px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center}
+#toast.on{opacity:1}
+.tp{font-size:12.5px;color:var(--mute);margin-right:6px;align-self:center}
+.ln{display:block;animation:in .3s ease}
+.cr{display:inline-block;width:2px;height:1.05em;background:var(--acc);vertical-align:-3px;margin-right:2px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.dup{border:1px solid var(--danger);border-radius:12px;padding:8px 12px;background:var(--bg)}.dup b{color:var(--danger);font-size:13px}.dup p{margin:4px 0 8px;word-break:break-word;font-size:14px}
+</style>
 </head>
-<body>
-<div class="app">
-
-<header class="card top">
-  <div class="brand">
-    <svg viewBox="0 0 48 48" class="logo"><circle cx="24" cy="24" r="20" fill="none" stroke="#19e3d0" stroke-width="3"/><circle cx="24" cy="24" r="12" fill="none" stroke="#2bff88" stroke-width="2"/><circle cx="24" cy="24" r="4" fill="#ff4d5e"/><path d="M24 24 40 8M33 8h7v7" stroke="#19e3d0" stroke-width="3" fill="none"/></svg>
-    <div><b dir="ltr">Crypto Radar Pro</b><small>رادار هوشمند تحلیل کریپتو</small></div>
+<body data-mode="admin">
+<header>
+  <div class="hd"><span class="av" id="av">د</span><div><h1 id="title">دستیار من</h1><span class="onl">آنلاین</span></div></div>
+  <div class="tabs adm" id="tabs">
+    <button class="on" data-v="chat">گفتگوی آزمایشی</button>
+    <button data-v="kb">دانش</button>
+    <button data-v="un">بی‌جواب<span class="badge" id="ub" hidden=""></span></button>
+    <button data-v="adv">تبلیغات</button>
+    <button data-v="pub">انتشار</button>
   </div>
-  <div class="status">
-    <div class="pill"><i id="dot" class="dot"></i><div><small>اتصال به بازار</small><b id="conn">در حال اتصال…</b></div></div>
-    <div class="pill"><button id="refresh" aria-label="بروزرسانی">⟳</button><div><small>آخرین بروزرسانی</small><b id="upd">—</b></div></div>
-    <div class="menuwrap"><button id="menuBtn" class="iconbtn" aria-label="منو">☰</button>
-      <div id="menu" class="menu" hidden>
-        <button data-m="اسکنر ارزهای پرپتانسیل">اسکنر ارزهای پرپتانسیل</button>
-        <button data-m="فیبوناچی پیوت">فیبوناچی پیوت</button>
-        <button data-m="ترس و طمع با نمودار">ترس و طمع با نمودار</button>
-        <button data-m="تحلیل دستی">تحلیل دستی</button>
-      </div></div>
-  </div>
+  <div class="adm tgrow"><label for="tg">یاد دادن به:</label><select id="tg"></select></div>
 </header>
-
-<section class="summary">
-  <div class="card sym"><div class="coin" id="coinIc">₿</div>
-    <div class="grow"><b dir="ltr" id="sName">BTC</b><small dir="ltr">USDT</small><div class="price" dir="ltr" id="sPrice">—</div></div>
-    <div class="ch" id="sCh" dir="ltr">—<small>24h</small></div></div>
-  <div class="card mini"><small>حجم 24h</small><b dir="ltr" id="sVol">—</b></div>
-  <div class="card mini"><small>روند کلی بازار</small><b id="sTrend">—</b></div>
-  <div class="card mini two"><div><small>ارزهای صعودی</small><b class="green" id="up">—</b></div><div><small>ارزهای نزولی</small><b class="red" id="dn">—</b></div></div>
-</section>
-
-<section class="card bar">
-  <input id="q" placeholder="جستجوی نماد…" autocomplete="off" dir="ltr">
-  <div class="chips" id="chips"></div>
-</section>
-
-<section class="mid">
-  <div class="card chartbox">
-    <div class="tfs" id="tfs"><button data-tf="15m">15m</button><button data-tf="1h" class="on">1h</button><button data-tf="4h">4h</button><button data-tf="1d">1D</button></div>
-    <div class="chartrow">
-      <div class="tools">
-        <button id="tCross" title="خط‌کش عمودی/افقی">✛</button>
-        <button id="tLine" title="خط افقی (کلیک روی نمودار)">─</button>
-        <button id="tClear" title="پاک کردن خطوط">🗑</button>
-      </div>
-      <div class="cwrap"><div class="chead"><b dir="ltr" id="cTitle">BTC/USDT 1h</b><span id="cPrice" dir="ltr"></span></div><canvas id="cv"></canvas><div id="cmsg" class="cmsg"></div></div>
+<main>
+  <section id="chat" class="view on">
+    <div id="chips" role="tablist" aria-label="دسته‌ها"></div>
+    <div id="log" aria-live="polite"></div>
+    <div class="bar">
+      <input id="q" placeholder="پیام بنویس" autocomplete="off">
+      <button class="btn" id="send" aria-label="ارسال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
     </div>
-    <div class="inds" id="inds"><button data-i="ema" class="on">EMA</button><button data-i="sma">SMA</button><button data-i="bb" class="on">Bollinger</button><button data-i="vol" class="on">Volume</button></div>
-  </div>
+  </section>
 
-  <aside class="card gauge" id="gaugeBox">
-    <h3 dir="rtl">تحلیل جامع <span dir="ltr" id="gSym">BTC/USDT</span></h3>
-    <svg viewBox="0 0 200 120" class="gsvg"><path d="M20 105A80 80 0 0 1 180 105" fill="none" stroke="#12304a" stroke-width="14" stroke-linecap="round"/><path id="garc" d="M20 105A80 80 0 0 1 180 105" fill="none" stroke="#2bff88" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 252"/></svg>
-    <div class="glabel" id="gLabel">—</div><div class="gscore"><b id="gScore">—</b><small>/100</small></div>
-    <ul class="gl" id="gList"></ul>
-    <button class="wide" id="detail">مشاهده جزئیات تحلیل</button>
-  </aside>
-</section>
+  <section id="kb" class="view adm"><div class="panel">
+    <div class="form">
+      <label for="kw" id="fl">سوال جدید</label>
+      <input id="kw" placeholder="سوال، مثلاً: چه خبر"><div id="dupw" class="dup" hidden></div>
+      <input id="kx" placeholder="کلمات کلیدی اضافه (اختیاری، با ویرگول)">
+      <textarea id="ans" rows="3" placeholder="پاسخ"></textarea>
+      <label>تبلیغ مخصوص همین پاسخ (اختیاری؛ خالی باشد تبلیغ تصادفی نشان داده می‌شود)</label>
+      <input id="adu" dir="ltr" placeholder="لینک تبلیغ"><input id="adt" placeholder="عنوان تبلیغ"><input id="adx" placeholder="توضیح کوتاه تبلیغ">
+      <div class="row"><button class="btn" id="add">ذخیره</button><button class="btn ghost" id="cancel" hidden="">انصراف</button></div>
+      <small>کلمات کلیدی از روی سوال خودکار پیدا می‌شوند. هم‌معنی‌ها را در کادر کلمات اضافه بنویس. سوال و کلمه‌ی تکراری هیچ‌وقت قبول نمی‌شود؛ اگر سوال از قبل باشد همین‌جا هشدار می‌گیری و می‌توانی پاسخ قبلی را ویرایش یا جایگزین کنی.</small>
+    </div>
+    <details><summary>افزودن گروهی و وارد کردن فایل</summary>
+      <p class="mute">هر خط یک مورد: سوال، جواب (قبل از اولین ویرگول سوال است). برای هر فایل تا ۳۰ هزار خط هم مشکلی نیست.</p>
+      <textarea id="bulk" rows="5" placeholder="چه خبر، سلامتی. ممنون
+اسمت چیه، من دستیار هستم"></textarea>
+      <input id="bkx" style="margin-top:8px" placeholder="کلمات کلیدی برای همه‌ی موارد این آپلود (اختیاری، با ویرگول)">
+      <small>اول کلمات را بنویس، بعد فایل را انتخاب کن یا «اضافه کن» را بزن. بعد از هر آپلود این کادر خالی می‌شود.</small>
+      <div class="row" style="margin-top:8px"><button class="btn" id="bulkGo">اضافه کن</button><button class="btn ghost" id="imp">وارد کردن فایل (txt یا فایل دانش)</button><input type="file" id="file" accept=".txt,.html,.htm,.json,text/plain" hidden=""></div>
+    </details>
+    <div class="row"><button class="btn ghost" id="dd">حذف تکراری‌ها</button><button class="btn ghost" id="exp">خروجی همین فایل</button><button class="btn red" id="wipe">پاک کردن همین فایل</button></div>
+    <input id="find" placeholder="جستجو در همین فایل">
+    <small id="cnt"></small>
+    <div id="list"></div>
+    <div class="row" style="justify-content:center"><button class="btn ghost" id="prev">قبلی</button><span id="pginfo" class="mute"></span><button class="btn ghost" id="next">بعدی</button></div>
+  </div></section>
 
-<section class="grid3">
-  <div class="card"><h3>سطوح حمایت و مقاومت</h3><div id="sr" class="rows"></div></div>
-  <div class="card"><h3>تحلیل چند تایم فریمی</h3><div id="mtf" class="rows"></div><div id="mtfSum" class="sum"></div></div>
-  <div class="card" id="evBox"><h3>رویدادها و هشدارها</h3><div id="ev" class="rows"></div></div>
-</section>
+  <section id="un" class="view adm"><div class="panel">
+    <small>سوال‌هایی که بات در تست جوابشان را نداشت. جواب بده تا به فایلی که بالا انتخاب کرده‌ای اضافه شود.</small>
+    <div id="ulist"></div>
+  </div></section>
 
-<section class="card dq"><span id="dqQ" class="green">کیفیت داده: —</span><span id="dqD">—</span><span id="dqT">تایم فریم: 1h</span><span id="dqS">Binance (Spot)</span></section>
-</div>
+  <section id="adv" class="view adm"><div class="panel">
+    <div class="form"><label for="aau">تبلیغ جدید</label>
+      <input id="aau" dir="ltr" placeholder="لینک تبلیغ"><input id="aat" placeholder="عنوان"><input id="aad" placeholder="توضیح کوتاه">
+      <button class="btn" id="aadd">افزودن تبلیغ</button>
+      <small>زیر هر پاسخ بات یکی از تبلیغ‌های فایل‌های فعال به‌صورت تصادفی نشان داده می‌شود. تبلیغ به فایلی که بالا انتخاب کرده‌ای اضافه می‌شود.</small></div>
+    <div id="alist"></div>
+  </div></section>
 
-<nav class="nav">
-  <button data-n="profile">👤<span>پروفایل</span></button>
-  <button data-n="alerts">🔔<span>هشدارها</span></button>
-  <button data-n="analysis" class="center">📈<span>تحلیل هوشمند</span></button>
-  <button data-n="scanner">🔍<span>اسکنر بازار</span></button>
-  <button data-n="home" class="on">⌂<span>خانه</span></button>
-</nav>
+  <section id="pub" class="view adm"><div class="panel">
+    <div class="form">
+      <label for="sn">نام بات</label><input id="sn">
+      <label for="sw">پیام خوش‌آمد</label><input id="sw">
+      <label for="sf">وقتی جواب را نمی‌داند</label><input id="sf">
+      <label>نام دسته‌ها (تا ۱۰ دسته؛ خالی یعنی غیرفعال)</label><div id="cn"></div>
+    </div>
+    <div class="form">
+      <b>ساخت فایل‌ها</b>
+      <small>هر دسته دو فایل دارد: m‌N/m‌N.html و A/A‌N.html (N شماره‌ی دسته). فایل اصلی index.html مطالب «فایل اصلی» را داخل خودش دارد و بقیه را از این فایل‌ها می‌خواند.</small>
+      <div class="row"><button class="btn" id="dl">ساخت index.html</button><button class="btn ghost" id="dla">فایل مدیر (admin.html)</button></div>
+      <div class="row"><button class="btn ghost" id="expAll">خروجی همه‌ی فایل‌های دسته‌ها (zip)</button></div>
+      <small>zip برای دانش خیلی بزرگ روی گوشی سنگین است؛ بهتر است «خروجی همین فایل» را برای هر فایل جدا بزنی.</small>
+    </div>
+    <div class="form"><b>تعداد پاسخ هر فایل</b><div id="cl"></div></div>
+    <div class="row"><button class="btn" id="pb">انتشار روی همین لینک</button><button class="btn ghost" id="th">تیره / روشن</button></div>
+  </div></section>
+</main>
+<div id="toast" role="status"></div>
 
-<div id="modal" class="modal" hidden><div class="mbox"><b id="mTitle"></b><p id="mText"></p><button id="mClose" class="wide">بستن</button></div></div>
+<script type="application/json" id="kbdata">{"name":"هوش مصنوعی","welcome":"سلام! چطور می‌توانم کمکت کنم؟","fallback":"متوجه نشدم. می‌شود جور دیگری بپرسی؟","cats":["علمی","پزشکی","فیزیک","شیمی","دانستنی","","","","",""],"seed":[{"q":"سلام","k":[],"a":"سلام مرسی ممنون حالت خوبه"},{"q":"سلام پارسا","k":[],"a":"سلام مرسی پارسا بچه گلی هست حالت خویه کارت قهوه خونه هست املت میزنی"}]}</script>
+<script id="app">
+var CL=document.documentElement.cloneNode(true);
+var $=function(i){return document.getElementById(i)||{}};
+var SK="bot-set-v2",UK="bot-un-v2",CK="bot-cnt-v2",TK="bot-theme";
+var MODE=document.body.dataset.mode,E={},U=[];
+try{E=JSON.parse($("kbdata").textContent)||{}}catch(e){}
+var S={name:E.name||"دستیار من",welcome:E.welcome||"سلام!",fallback:E.fallback||"متوجه نشدم.",cats:(E.cats||[]).slice()};
+while(S.cats.length<10)S.cats.push("");
+function saveS(){try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}}
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},2600)}
 
-<script src="app.js"></script>
-</body>
-</html>
+/*ENG*/
+function norm(t){return String(t||"").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[\u064B-\u065F\u0640]/g,"").replace(/[\u200c\u200f]/g," ")
+ .replace(/[۰-۹]/g,function(c){return "۰۱۲۳۴۵۶۷۸۹".indexOf(c)}).replace(/[.,،؛:!؟?"'()\-_\/|]/g," ").replace(/\s+/g," ").trim().toLowerCase()}
+function stem(w){if(w.length>4){var s=["ها","های","ات","ان"];for(var i=0;i<s.length;i++)if(w.slice(-s[i].length)===s[i])return w.slice(0,-s[i].length)}return w}
+function near(a,b){if(a===b)return true;var l=a.length-b.length;if(l>1||l<-1)return false;var i=0,j=0,e=0;
+ while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++}else{if(++e>1)return false;if(a.length>b.length)i++;else if(a.length<b.length)j++;else{i++;j++}}}
+ return e+(a.length-i)+(b.length-j)<=1}
+var STOP="من تو که را رو به از در با این آن اون هم و یا یه یک چه چی چیه است هست می کنم کنی میشه برای برا".split(" ");
+function extract(t){var o=[],s={};norm(t).split(" ").forEach(function(x){if(x.length>1&&STOP.indexOf(x)<0&&!s[x]){s[x]=1;o.push(x)}});return o}
+function stems(t){var o=[],s={};extract(t).forEach(function(w){w=stem(w);if(!s[w]){s[w]=1;o.push(w)}});return o}
+function qkey(e){if(e.q){var a=stems(e.q).sort().join(" ")||norm(e.q);return "q:"+a}return "k:"+stems((e.k||[]).join(" ")).sort().join(" ")}
+function cleanK(e){var seen={};stems(e.q||"").forEach(function(w){seen[w]=1});var o=[];(e.k||[]).forEach(function(x){var n=stems(x).join(" ")||norm(x);if(!n||seen[n])return;seen[n]=1;o.push(x)});e.k=o;return e}
+function dedupeList(list){var m=Object.create(null),out=[],rm=0;
+ (list||[]).forEach(function(e){if(!e)return;cleanK(e);var k=qkey(e);if(k.length<3){out.push(e);return}
+  var j=m[k];if(j===undefined){m[k]=out.length;out.push(e);return}
+  rm++;var f=out[j];(e.k||[]).forEach(function(x){f.k.push(x)});cleanK(f);if(!f.ad&&e.ad)f.ad=e.ad});
+ return{items:out,removed:rm}}
+function buildShard(items,ads,nd){if(!nd)items=dedupeList(items).items;var q=[],a=[],x={},p={},ix=Object.create(null);
+ items.forEach(function(e,i){q.push(e.q||(e.k||[]).join("، "));a.push(e.a);if(e.q&&e.k&&e.k.length)x[i]=e.k;if(e.ad&&e.ad.u)p[i]=e.ad;
+  stems((e.q||"")+" "+(e.k||[]).join(" ")).forEach(function(w){(ix[w]=ix[w]||[]).push(i)})});
+ for(var w in ix){var d=ix[w],pr=0;for(var j=0;j<d.length;j++){var c=d[j];d[j]=c-pr;pr=c}}
+ return{v:2,N:items.length,q:q,a:a,x:x,p:p,ads:(ads||[]).map(function(z){return{u:z.u,t:z.t,d:z.d}}),ix:ix}}
+function shardToItems(d){return d.q.map(function(q,i){var e={q:q,k:(d.x&&d.x[i])||[],a:d.a[i]};if(d.p&&d.p[i])e.ad=d.p[i];return e})}
+function has(sh,t){return Object.prototype.hasOwnProperty.call(sh.ix,t)}
+function post(sh,t){var c=sh._c||(sh._c={});if(c[t])return c[t];var d=sh.ix[t],o=new Array(d.length),s=0;for(var i=0;i<d.length;i++){s+=d[i];o[i]=s}return c[t]=o}
+function sRank(sh,qt,nq){var N=sh.N;if(!N)return null;var info=[];
+ qt.forEach(function(t){var ms=[];
+  if(has(sh,t))ms.push([t,1]);
+  else if(t.length>=4){var V=sh._v||(sh._v=Object.keys(sh.ix));for(var i=0;i<V.length;i++){var v=V[i];if(v.length<3)continue;
+   if(v.indexOf(t)===0&&v.length-t.length<=3)ms.push([v,.8]);else if(t.indexOf(v)===0&&t.length-v.length<=2)ms.push([v,.8]);else if(near(t,v))ms.push([v,.6])}}
+  if(!ms.length)return;
+  var m={},best=0,df=0;
+  ms.forEach(function(z){var ids=post(sh,z[0]),idf=Math.log(1+N/ids.length)*z[1];if(idf>best)best=idf;if(ids.length>df)df=ids.length;
+   for(var i=0;i<ids.length;i++){var id=ids[i];if(!(m[id]>=idf))m[id]=idf}});
+  info.push({m:m,w:best,weak:N>50&&df/N>.4})});
+ var st=info.filter(function(x){return !x.weak});if(st.length)info=st;
+ var den=0;info.forEach(function(x){den+=x.w});if(!den)return null;
+ var sc={},cv={};info.forEach(function(x){for(var id in x.m){sc[id]=(sc[id]||0)+x.m[id];cv[id]=(cv[id]||0)+1}});
+ var out=[];for(var id in sc){var f=sc[id]/den;if(f>=.5)out.push([+id,f,cv[id]])}
+ if(!out.length)return null;
+ out.sort(function(a,b){return b[1]-a[1]});out=out.slice(0,25);
+ var bs=null;out.forEach(function(o){var nt=Math.max(1,extract(sh.q[o[0]]).length),k=o[1]*.7+.3*Math.min(1,o[2]/nt);if(norm(sh.q[o[0]])===nq)k+=1;if(!bs||k>bs.k)bs={sh:sh,id:o[0],k:k}});
+ return bs}
+function bestOf(shards,text){var qt=stems(text);if(!qt.length)qt=norm(text).split(" ").map(stem).filter(Boolean);if(!qt.length)return null;
+ var nq=norm(text),b=null;shards.forEach(function(sh){var r=sRank(sh,qt,nq);if(r&&(!b||r.k>b.k))b=r});
+ return b&&b.k>=.55?{a:b.sh.a[b.id],ad:b.sh.p&&b.sh.p[b.id]}:null}
+/*ENDENG*/
+
+var MAIN=null,CAT={},CUR=0,LD={},lastAd=-1;
+MAIN=E.sh&&E.sh.v?E.sh:buildShard(E.seed||[],[]);
+var AS=null,adirty=true,T={g:"main",items:[],ads:[]},TOK=false;
+function ensureAS(){if(adirty||!AS){AS=buildShard(T.items,T.ads,true);adirty=false}return AS}
+function activeShards(){if(MODE==="admin")return[ensureAS()];var o=[MAIN];if(CUR&&CAT[CUR])o=o.concat(CAT[CUR]);return o}
+function randAd(){var p=[];activeShards().forEach(function(sh){(sh.ads||[]).forEach(function(a){if(a&&/^https?:\/\//i.test(a.u||""))p.push(a)})});if(!p.length)return null;
+ var i=Math.floor(Math.random()*p.length);if(p.length>1&&i===lastAd)i=(i+1+Math.floor(Math.random()*(p.length-1)))%p.length;lastAd=i;return p[i]}
+
+/* ---------- chat ---------- */
+var log=$("log"),q=$("q");
+function say(t,w){var d=document.createElement("div");d.className="m "+w;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function adCard(ad){var a=document.createElement("a");a.className="ad";a.href=ad.u;a.target="_blank";a.rel="noopener noreferrer sponsored";
+ var g=document.createElement("em");g.textContent="تبلیغ";var t=document.createElement("b");t.textContent=ad.t||"مشاهده";a.appendChild(g);a.appendChild(t);
+ if(ad.d){var p=document.createElement("span");p.textContent=ad.d;a.appendChild(p)}return a}
+var TYPE_MS=3000,Q=Promise.resolve();
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function typeOut(d,t){return new Promise(function(done){var tn=document.createTextNode(""),cr=document.createElement("span"),i=0,skip=false,n=t.length;cr.className="cr";d.appendChild(tn);d.appendChild(cr);
+ var steps=Math.max(1,Math.round(Math.min(n*24,8000)/24)),per=Math.ceil(n/steps);
+ function sk(){skip=true}d.addEventListener("click",sk);
+ function fin(){tn.nodeValue=t;cr.remove();d.removeEventListener("click",sk);log.scrollTop=log.scrollHeight;done()}
+ (function tick(){if(skip||i>=n){fin();return}i=Math.min(n,i+per);if(i<n&&/[\uD800-\uDBFF]/.test(t.charAt(i-1)))i++;tn.nodeValue=t.slice(0,i);log.scrollTop=log.scrollHeight;setTimeout(tick,24)})()})}
+function botSay(t,ad){var d=document.createElement("div");d.className="m bot typing";d.innerHTML='<i></i><i></i><i></i><span class="tp">در حال تایپ…</span>';log.appendChild(d);log.scrollTop=log.scrollHeight;
+ Q=Q.then(function(){return wait(MODE==="admin"?700:TYPE_MS)}).then(function(){d.className="m bot";d.innerHTML="";return typeOut(d,String(t))})
+ .then(function(){var A=(ad&&ad.u)?ad:randAd();if(A&&/^https?:\/\//i.test(A.u||""))d.appendChild(adCard(A));log.scrollTop=log.scrollHeight})
+ .catch(function(){d.className="m bot";d.textContent=t})}
+function send(){var t=q.value.trim();if(!t)return;q.value="";say(t,"me");var r=bestOf(activeShards(),t);
+ if(r){botSay(r.a,r.ad);return}
+ botSay(S.fallback);
+ if(MODE==="admin"&&U.indexOf(t)<0){U.unshift(t);U=U.slice(0,200);try{localStorage.setItem(UK,JSON.stringify(U))}catch(e){}renderU()}}
+$("send").onclick=send;q.onkeydown=function(e){if(e.key==="Enter")send()};
+
+/* ---------- categories (user) ---------- */
+function getFile(url){return fetch(url,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;var cl=r.clone();if(window.caches)caches.open("bot-kb").then(function(c){return c.put(url,cl)}).catch(function(){});return r.text()})
+ .catch(function(){return window.caches?caches.match(url).then(function(r){return r?r.text():""}).catch(function(){return""}):""})}
+function parseShardText(t){if(!t)return null;var i=t.indexOf('id="kbdata">');if(i<0)return null;i+=12;var j=t.indexOf("<\/script>",i);if(j<0)return null;
+ try{var d=JSON.parse(t.slice(i,j));return d&&d.v===2?d:null}catch(e){return null}}
+function loadCat(n){if(LD[n]||!window.fetch)return;LD[n]=1;toast("در حال بارگذاری دانش…");
+ Promise.all(["m"+n+"/m"+n+".html","A/A"+n+".html"].map(function(u){return getFile(u).then(parseShardText)})).then(function(rs){
+  var a=rs.filter(Boolean);if(!a.length){LD[n]=0;toast("فایل‌های این دسته پیدا نشد");return}CAT[n]=a;toast("آماده شد")})}
+function renderChips(){var h=$("chips");if(!h.appendChild)return;h.innerHTML="";if(MODE==="admin")return;
+ if(!S.cats.some(function(x){return x&&x.trim()})){CUR=0;return}
+ var all=[[0,"عمومی"]];S.cats.forEach(function(x,i){if(x&&x.trim())all.push([i+1,x.trim()])});
+ all.forEach(function(p){var b=document.createElement("button");b.className="chip"+(p[0]===CUR?" on":"");b.textContent=p[1];b.setAttribute("role","tab");b.setAttribute("aria-selected",p[0]===CUR?"true":"false");b.onclick=function(){pickCat(p[0],p[1])};h.appendChild(b)})}
+function pickCat(i,name){if(i===CUR)return;CUR=i;renderChips();var m=document.createElement("div");m.className="sys";m.textContent=i?"درباره‌ی «"+name+"» حرف می‌زنیم":"حالت عمومی";log.appendChild(m);log.scrollTop=log.scrollHeight;if(i)loadCat(i)}
+function head(){$("title").textContent=S.name;document.title=S.name;$("av").textContent=(S.name||"؟").trim().charAt(0)}
+
+/* ---------- admin: storage ---------- */
+var DBH=null;
+function idb(){return DBH||(DBH=new Promise(function(res,rej){var r=indexedDB.open("bot-studio",1);r.onupgradeneeded=function(){r.result.createObjectStore("t")};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}}))}
+function dbGet(k){return idb().then(function(d){return new Promise(function(res,rej){var rq=d.transaction("t").objectStore("t").get(k);rq.onsuccess=function(){res(rq.result)};rq.onerror=function(){rej(rq.error)}})})}
+function dbSet(k,v){return idb().then(function(d){return new Promise(function(res,rej){var tx=d.transaction("t","readwrite");tx.objectStore("t").put(v,k);tx.oncomplete=function(){res()};tx.onerror=function(){rej(tx.error)}})})}
+function counts(){try{return JSON.parse(localStorage.getItem(CK))||{}}catch(e){return{}}}
+function targets(){var o=[{g:"main",label:"فایل اصلی (index.html)",path:"index.html"}];
+ S.cats.forEach(function(c,i){if(!c||!c.trim())return;var n=i+1,t=c.trim();
+  o.push({g:"m"+n,label:t+" — m"+n+"/m"+n+".html",path:"m"+n+"/m"+n+".html"});o.push({g:"A"+n,label:t+" — A/A"+n+".html",path:"A/A"+n+".html"})});return o}
+function tinfo(g){return targets().filter(function(x){return x.g===g})[0]||{g:g,path:g+".html"}}
+var pt=null;
+var KM=null;function kmap(){if(KM)return KM;var m=Object.create(null);T.items.forEach(function(e,i){var k=qkey(e);if(k.length>2&&!(k in m))m[k]=i});return KM=m}
+function touch(){adirty=true;KM=null;clearTimeout(pt);pt=setTimeout(flush,500)}
+function flush(){clearTimeout(pt);if(!TOK)return Promise.resolve();var c=counts();c[T.g]=T.items.length;try{localStorage.setItem(CK,JSON.stringify(c))}catch(e){}renderCounts();
+ return dbSet(T.g,T).catch(function(){toast("ذخیره نشد؛ حافظه‌ی مرورگر در دسترس نیست")})}
+function selectTarget(g){return flush().then(function(){return dbGet(g)}).catch(function(){toast("حافظه‌ی مرورگر در دسترس نیست");return null}).then(function(r){
+ if(r&&r.items)T=r;else{T={g:g,items:[],ads:[]};if(g==="main"){if(E.sh)T={g:g,items:shardToItems(E.sh),ads:(E.sh.ads||[]).slice()};else if(E.seed)T.items=E.seed.slice()}}
+ T.g=g;if(!T.ads)T.ads=[];KM=null;var dr=dedupeAll();TOK=true;adirty=true;PG=0;reset();renderKB();renderAds();$("tg").value=g;renderCounts();if(dr){touch();toast(dr.toLocaleString("fa")+" مورد تکراری خودکار پاک شد")}})}
+function dedupeAll(){var r=dedupeList(T.items),n=r.removed;T.items=r.items;var s={},ad=[];T.ads.forEach(function(a){if(a&&a.u&&!s[a.u]){s[a.u]=1;ad.push(a)}});T.ads=ad;KM=null;return n}
+
+/* ---------- admin: UI ---------- */
+var editIdx=-1,PG=0,FQ="",CAP=30000;
+function parseK(s){var o=[],seen={};String(s||"").split(/[,،]/).forEach(function(x){x=x.trim();var n=norm(x);if(x&&!seen[n]){seen[n]=1;o.push(x)}});return o}
+function reset(){editIdx=-1;["kw","kx","ans","adu","adt","adx"].forEach(function(i){$(i).value=""});$("fl").textContent="سوال جدید";$("cancel").hidden=true;$("dupw").hidden=true}
+function openEdit(i){var e=T.items[i];if(!e)return;editIdx=i;$("kw").value=e.q||(e.k||[]).join("، ");$("kx").value=e.q?(e.k||[]).join("، "):"";$("ans").value=e.a;var ad=e.ad||{};$("adu").value=ad.u||"";$("adt").value=ad.t||"";$("adx").value=ad.d||"";$("fl").textContent="ویرایش پاسخ";$("cancel").hidden=false;$("dupw").hidden=true;$("kw").focus();$("kb").firstElementChild.scrollTop=0}
+function formItem(){var qq=$("kw").value.trim(),aa=$("ans").value.trim();if(!qq||!aa)return null;var u=$("adu").value.trim(),it={q:qq,k:parseK($("kx").value),a:aa};
+ if(u){if(!/^https?:\/\//i.test(u))u="https://"+u;it.ad={u:u,t:$("adt").value.trim(),d:$("adx").value.trim()}}return cleanK(it)}
+function chkDup(){var w=$("dupw");if(!w.appendChild)return null;w.innerHTML="";w.hidden=true;var qq=$("kw").value.trim();if(!qq)return null;
+ var dk=kmap()[qkey({q:qq,k:[]})];if(dk===undefined||dk===editIdx)return null;var o=T.items[dk];w.hidden=false;
+ var t=document.createElement("b");t.textContent="⚠ این سوال قبلاً ثبت شده؛ تکراری قبول نمی‌شود";
+ var p=document.createElement("p");p.textContent="پاسخ فعلی: "+(o.a.length>120?o.a.slice(0,120)+"…":o.a);
+ var r=document.createElement("div");r.className="row";
+ var b1=document.createElement("button");b1.className="btn ghost";b1.textContent="ویرایش پاسخ قبلی";b1.onclick=function(){openEdit(dk)};
+ var b2=document.createElement("button");b2.className="btn";b2.textContent="جایگزین با پاسخ جدید";
+ b2.onclick=function(){var ni=formItem();if(!ni){toast("پاسخ جدید را هم بنویس");return}var old=T.items[dk];(old.k||[]).forEach(function(x){ni.k.push(x)});cleanK(ni);if(!ni.ad&&old.ad)ni.ad=old.ad;T.items[dk]=ni;if(editIdx>-1&&editIdx!==dk)T.items.splice(editIdx,1);reset();touch();renderKB();toast("پاسخ قبلی جایگزین شد")};
+ r.appendChild(b1);r.appendChild(b2);w.appendChild(t);w.appendChild(p);w.appendChild(r);return dk}
+var dt;$("kw").oninput=function(){clearTimeout(dt);dt=setTimeout(chkDup,300)};
+function renderKB(){var l=$("list");l.innerHTML="";var f=FQ.trim().toLowerCase(),ids=[];
+ for(var i=T.items.length-1;i>=0;i--){var e=T.items[i];if(f&&((e.q||"")+" "+(e.k||[]).join(" ")+" "+e.a).toLowerCase().indexOf(f)<0)continue;ids.push(i)}
+ var per=30,pages=Math.max(1,Math.ceil(ids.length/per));if(PG>=pages)PG=pages-1;
+ $("cnt").textContent=T.items.length.toLocaleString("fa")+" از "+CAP.toLocaleString("fa")+" پاسخ در این فایل"+(f?" — "+ids.length.toLocaleString("fa")+" نتیجه":"");$("pginfo").textContent=(PG+1)+" / "+pages;
+ if(!ids.length){l.innerHTML='<div class="empty">'+(T.items.length?"چیزی پیدا نشد.":"این فایل هنوز خالی است.")+'</div>';return}
+ ids.slice(PG*per,PG*per+per).forEach(function(i){var e=T.items[i],d=document.createElement("div");d.className="item";
+  var c=document.createElement("div"),b=document.createElement("b"),p=document.createElement("p");b.textContent=e.q||(e.k||[]).join("، ");p.textContent=e.a.length>160?e.a.slice(0,160)+"…":e.a;c.appendChild(b);c.appendChild(p);
+  if(e.ad&&e.ad.u){var g=document.createElement("small");g.textContent="تبلیغ: "+(e.ad.t||e.ad.u);c.appendChild(g)}
+  var a=document.createElement("div"),ed=document.createElement("button");ed.className="lnk";ed.textContent="ویرایش";
+  ed.onclick=function(){openEdit(i)};
+  var x=document.createElement("button");x.className="lnk red";x.textContent="حذف";x.onclick=function(){T.items.splice(i,1);if(editIdx===i)reset();touch();renderKB()};
+  a.appendChild(ed);a.appendChild(x);d.appendChild(c);d.appendChild(a);l.appendChild(d)})}
+$("add").onclick=function(){var it=formItem();if(!it){toast("سوال و پاسخ را بنویس");return}
+ if(chkDup()!==null){toast("این سوال تکراری است و ذخیره نشد");return}
+ if(editIdx<0&&T.items.length>=CAP){toast("این فایل پر است ("+CAP.toLocaleString("fa")+")؛ فایل دیگری را از بالا انتخاب کن");return}
+ if(editIdx>-1)T.items[editIdx]=it;else T.items.push(it);reset();touch();renderKB();toast("ذخیره شد")};
+$("dd").onclick=function(){var n=dedupeAll();touch();renderKB();renderAds();toast(n?n.toLocaleString("fa")+" مورد تکراری پاک شد":"تکراری پیدا نشد")};
+$("cancel").onclick=reset;
+var ft;$("find").oninput=function(){var v=this.value;clearTimeout(ft);ft=setTimeout(function(){FQ=v;PG=0;renderKB()},250)};
+$("prev").onclick=function(){if(PG>0){PG--;renderKB()}};$("next").onclick=function(){PG++;renderKB()};
+function linesToItems(t){var o=[];String(t).replace(/^\uFEFF/,"").split(/\r?\n/).forEach(function(ln){ln=ln.trim();if(!ln)return;var i=ln.indexOf("|");
+ if(i>0){var k=parseK(ln.slice(0,i)),aa=ln.slice(i+1).trim();if(k.length&&aa)o.push({q:"",k:k,a:aa});return}
+ var c=[ln.indexOf("،"),ln.indexOf(",")].filter(function(x){return x>0}).sort(function(x,y){return x-y})[0];
+ if(c===undefined)return;var qq=ln.slice(0,c).trim(),a2=ln.slice(c+1).trim();if(qq&&a2)o.push({q:qq,k:[],a:a2})});return o}
+function addItems(o,ads){o=o.filter(function(e){return e&&e.a&&(e.q||(e.k&&e.k.length))});var ex=parseK($("bkx").value||"");if(ex.length)o.forEach(function(e){var k=(e.k||[]).slice();ex.forEach(function(x){k.push(x)});e.k=k});
+ var km=kmap(),seen=Object.create(null),dup=0,fr=[];o.forEach(function(e){e.k=parseK((e.k||[]).join("،"));cleanK(e);var k=qkey(e);if(k.length<3||(k in km)||seen[k]){dup++;return}seen[k]=1;fr.push(e)});o=fr;
+ var room=Math.max(0,CAP-T.items.length),cut=o.length-room;if(cut>0)o=o.slice(0,room);for(var i=0;i<o.length;i++)T.items.push(o[i]);
+ var na=0;(ads||[]).forEach(function(a){if(a&&a.u&&!T.ads.some(function(z){return z.u===a.u})){T.ads.push(a);na++}});
+ if(o.length||na){touch();renderKB();renderAds();if($("bkx").value)$("bkx").value=""}
+ var dm=dup?"؛ "+dup.toLocaleString("fa")+" تکراری رد شد":"";
+ toast(o.length?o.length.toLocaleString("fa")+" مورد اضافه شد"+(cut>0?"؛ "+cut.toLocaleString("fa")+" مورد جا نشد (فایل پر است)":"")+dm:(dup?dup.toLocaleString("fa")+" مورد همه تکراری بود و رد شد":(cut>0?"این فایل پر است؛ فایل دیگری را انتخاب کن":"چیزی پیدا نشد؛ فرمت هر خط: سوال، جواب")))}
+function importText(t){t=String(t).replace(/^\uFEFF/,"");var s=t.trim().charAt(0);
+ if(s==="<"){var d=parseShardText(t);if(d)addItems(shardToItems(d),d.ads);else toast("فایل دانش معتبر نیست");return}
+ if(s==="["||s==="{"){try{var j=JSON.parse(t);addItems(Array.isArray(j)?j:(j.v===2?shardToItems(j):(j.items||[])),j.ads)}catch(e){toast("JSON معتبر نیست")}return}
+ addItems(linesToItems(t))}
+$("bulkGo").onclick=function(){var v=$("bulk").value;if(!v.trim())return;importText(v);$("bulk").value=""};
+$("imp").onclick=function(){$("file").click()};
+$("file").onchange=function(){var f=this.files[0],inp=this;if(!f)return;var r=new FileReader();r.onload=function(){importText(r.result)};r.readAsText(f,"UTF-8");inp.value=""};
+var wt;$("wipe").onclick=function(){var b=this;if(b.dataset.s){T.items=[];T.ads=[];touch();reset();renderKB();renderAds();b.textContent="پاک کردن همین فایل";delete b.dataset.s;clearTimeout(wt);return}
+ b.dataset.s=1;b.textContent="مطمئنی؟ دوباره بزن";wt=setTimeout(function(){b.textContent="پاک کردن همین فایل";delete b.dataset.s},3000)};
+function renderU(){var l=$("ulist");if(!l.appendChild)return;l.innerHTML="";var bd=$("ub");bd.hidden=!U.length;bd.textContent=U.length;
+ if(!U.length){l.innerHTML='<div class="empty">سوال بی‌جوابی نیست.</div>';return}
+ U.forEach(function(t,i){var d=document.createElement("div");d.className="item col",h=document.createElement("b");h.textContent=t;
+  var a=document.createElement("textarea");a.rows=2;a.placeholder="جواب";var r=document.createElement("div");r.className="row";
+  var s=document.createElement("button");s.className="btn";s.textContent="یاد بده";
+  s.onclick=function(){var v=a.value.trim();if(!v){toast("جواب را بنویس");return}if(T.items.length>=CAP){toast("این فایل پر است؛ فایل دیگری را از بالا انتخاب کن");return}var it={q:t,k:[],a:v};if(kmap()[qkey(it)]!==undefined){U.splice(i,1);try{localStorage.setItem(UK,JSON.stringify(U))}catch(e){}renderU();toast("این سوال قبلاً ثبت شده بود؛ تکراری قبول نشد");return}T.items.push(it);U.splice(i,1);try{localStorage.setItem(UK,JSON.stringify(U))}catch(e){}touch();renderU();renderKB();toast("یاد گرفت")};
+  var x=document.createElement("button");x.className="btn ghost";x.textContent="نادیده بگیر";x.onclick=function(){U.splice(i,1);try{localStorage.setItem(UK,JSON.stringify(U))}catch(e){}renderU()};
+  r.appendChild(s);r.appendChild(x);[h,a,r].forEach(function(n){d.appendChild(n)});l.appendChild(d)})}
+function renderAds(){var l=$("alist");if(!l.appendChild)return;l.innerHTML="";
+ if(!T.ads.length){l.innerHTML='<div class="empty">برای این فایل تبلیغی نیست.</div>';return}
+ T.ads.forEach(function(x,i){var d=document.createElement("div");d.className="item",c=document.createElement("div"),b=document.createElement("b"),p=document.createElement("p");
+  b.textContent=x.t||x.u;p.textContent=x.d||"";c.appendChild(b);c.appendChild(p);
+  var r=document.createElement("button");r.className="lnk red";r.textContent="حذف";r.onclick=function(){T.ads.splice(i,1);touch();renderAds()};
+  d.appendChild(c);d.appendChild(r);l.appendChild(d)})}
+$("aadd").onclick=function(){var u=$("aau").value.trim();if(!u){toast("لینک را بنویس");return}if(!/^https?:\/\//i.test(u))u="https://"+u;
+ T.ads.push({u:u,t:$("aat").value.trim(),d:$("aad").value.trim()});$("aau").value="";$("aat").value="";$("aad").value="";touch();renderAds();toast("اضافه شد")};
+function renderCounts(){var h=$("cl");if(!h.appendChild)return;var c=counts();h.innerHTML="";
+ targets().forEach(function(x){var r=document.createElement("div");r.className="mute";r.textContent=x.path+" : "+(c[x.g]||0).toLocaleString("fa")+" از "+CAP.toLocaleString("fa")+" پاسخ"+((c[x.g]||0)>=CAP?" (پر)":"");h.appendChild(r)})}
+function fillTg(){var s=$("tg"),cur=T.g||"main";s.innerHTML="";targets().forEach(function(x){var o=document.createElement("option");o.value=x.g;o.textContent=x.label;s.appendChild(o)});s.value=cur;if(s.value!==cur)s.value="main"}
+function renderCn(){var h=$("cn");h.innerHTML="";S.cats.forEach(function(c,i){var inp=document.createElement("input");inp.value=c;inp.placeholder="دسته "+(i+1);inp.setAttribute("aria-label","نام دسته "+(i+1));
+ inp.oninput=function(){S.cats[i]=inp.value;saveS();fillTg();renderCounts()};h.appendChild(inp)})}
+function sets(){$("sn").value=S.name;$("sw").value=S.welcome;$("sf").value=S.fallback;
+ [["sn","name"],["sw","welcome"],["sf","fallback"]].forEach(function(p){$(p[0]).oninput=function(){S[p[1]]=this.value;saveS();head()}})}
+function tabs(){var bs=document.querySelectorAll("#tabs button");bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.classList.toggle("on",x===b)});
+ document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id===b.dataset.v)})}})}
+
+/* ---------- admin: build & export ---------- */
+var CT=null;function crc(b){if(!CT){CT=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CT[n]=c>>>0}}var c=0xFFFFFFFF;for(var i=0;i<b.length;i++)c=CT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function zip(files){var enc=new TextEncoder(),parts=[],cd=[],off=0;
+ files.forEach(function(f){var nm=enc.encode(f.n),d=enc.encode(f.d),c=crc(d);
+  var h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+  parts.push(h.buffer,nm,d);
+  var e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x0800,true);e.setUint16(14,0x21,true);e.setUint32(16,c,true);e.setUint32(20,d.length,true);e.setUint32(24,d.length,true);e.setUint16(28,nm.length,true);e.setUint32(42,off,true);
+  cd.push(e.buffer,nm);off+=30+nm.length+d.length});
+ var cs=0;cd.forEach(function(x){cs+=x.byteLength});
+ var t=new DataView(new ArrayBuffer(22));t.setUint32(0,0x06054b50,true);t.setUint16(8,files.length,true);t.setUint16(10,files.length,true);t.setUint32(12,cs,true);t.setUint32(16,off,true);
+ return new Blob(parts.concat(cd,[t.buffer]),{type:"application/zip"})}
+function dlBlob(name,blob){try{var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.style.display="none";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},1500);return true}catch(e){return false}}
+function saveDlg(name,blob,text){var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px";
+ var c=document.createElement("div");c.className="form";c.style.cssText+=";width:100%;max-width:420px;max-height:90vh;overflow:auto";
+ var h=document.createElement("b");h.textContent="ذخیره‌ی "+name;c.appendChild(h);
+ var sm=document.createElement("small");sm.textContent="اگر دانلود مستقیم کار نکرد، یکی از راه‌های زیر را بزن.";c.appendChild(sm);
+ function mk(t,cls,fn){var b=document.createElement("button");b.className="btn "+cls;b.textContent=t;b.onclick=fn;c.appendChild(b);return b}
+ mk("دانلود فایل","",function(){if(!dlBlob(name,blob))toast("دانلود نشد")});
+ if(navigator.canShare&&window.File){try{var f=new File([blob],name,{type:blob.type});if(navigator.canShare({files:[f]}))mk("اشتراک‌گذاری / ذخیره در گوشی","ghost",function(){navigator.share({files:[f]}).catch(function(){})})}catch(e){}}
+ if(text!==null){mk("کپی کل متن فایل","ghost",function(){var ta=document.createElement("textarea");ta.value=text;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();if(ok)toast("کپی شد؛ در یک فایل "+name+" جای‌گذاری کن");else if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){toast("کپی شد؛ در یک فایل "+name+" جای‌گذاری کن")},function(){toast("کپی نشد")})})}
+ mk("بستن","ghost",function(){o.remove()});o.appendChild(c);document.body.appendChild(o)}
+function saveFile(name,html,type){var isB=html instanceof Blob,blob=isB?html:new Blob([html],{type:type||"text/html"}),text=isB?null:String(html);
+ function fb(){saveDlg(name,blob,text)}
+ if(window.claude&&claude.use){claude.use("downloads").then(function(D){if(!D)fb();else D.save({filename:name,data:blob}).then(function(){toast("ذخیره شد")},function(e){if(e&&e.code==="declined")return;fb()})},fb)}else fb()}
+function shardPage(sh,title){return '<!DOCTYPE html>\n<html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>'+title+'</title></head><body><p>'+title+' — فایل دانش. دستی ویرایش نکن.</p><script type="application/json" id="kbdata">'+JSON.stringify(sh).replace(/</g,"\\u003c")+'<\/script></body></html>'}
+function buildPage(kind,sh){var c=CL.cloneNode(true);
+ c.querySelectorAll("script").forEach(function(s){if(s.id!=="kbdata"&&s.id!=="app")s.remove()});
+ c.querySelector("body").setAttribute("data-mode",kind==="admin"?"admin":"user");
+ if(kind==="user")c.querySelectorAll(".adm").forEach(function(n){n.remove()});
+ c.querySelector("title").textContent=S.name;
+ var d={name:S.name,welcome:S.welcome,fallback:S.fallback,cats:S.cats};if(kind==="admin"){if(E.seed)d.seed=E.seed}else d.sh=sh;
+ c.querySelector("#kbdata").textContent=JSON.stringify(d).replace(/</g,"\\u003c");
+ return "<!DOCTYPE html>\n"+c.outerHTML}
+function mainData(){return flush().then(function(){return T.g==="main"?T:dbGet("main")}).catch(function(){return null}).then(function(r){
+ return r&&r.items?r:{items:(E.sh?shardToItems(E.sh):(E.seed||[])).slice(),ads:(E.sh&&E.sh.ads)||[]}})}
+$("dl").onclick=function(){toast("در حال ساخت…");setTimeout(function(){mainData().then(function(r){saveFile("index.html",buildPage("user",buildShard(r.items,r.ads||[])))})},30)};
+$("dla").onclick=function(){saveFile("admin.html",buildPage("admin"))};
+$("exp").onclick=function(){toast("در حال ساخت…");setTimeout(function(){flush().then(function(){var i=tinfo(T.g);saveFile(T.g==="main"?"main-backup.html":T.g+".html",shardPage(buildShard(T.items,T.ads),T.g));toast("مسیر آپلود: "+i.path)})},30)};
+$("expAll").onclick=function(){toast("در حال ساخت…");flush().then(function(){var files=[];
+ return targets().filter(function(x){return x.g!=="main"}).reduce(function(p,x){return p.then(function(){return dbGet(x.g)}).then(function(r){if(r&&r.items&&r.items.length)files.push({n:x.path,d:shardPage(buildShard(r.items,r.ads||[]),x.g)})})},Promise.resolve())
+ .then(function(){if(!files.length){toast("فایلی با دانش نیست");return}saveFile("knowledge-files.zip",zip(files),"application/zip")})})};
+$("pb").onclick=function(){var b=this;if(!(window.claude&&claude.use)){toast("انتشار در دسترس نیست");return}
+ claude.use("artifact").then(function(A){if(!A){toast("انتشار در دسترس نیست");return}b.disabled=true;
+  mainData().then(function(r){return A.publish(buildPage("pub",buildShard(r.items,r.ads||[])))}).catch(function(e){b.disabled=false;toast(e&&e.code==="conflict"?"نسخه‌ی دیگری منتشر شده؛ صفحه را دوباره باز کن":"انتشار نشد")})},function(){toast("انتشار نشد")})};
+$("th").onclick=function(){var r=document.documentElement,dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+ r.dataset.theme=dk?"light":"dark";try{localStorage.setItem(TK,r.dataset.theme)}catch(e){}};
+try{var th=localStorage.getItem(TK);if(th)document.documentElement.dataset.theme=th}catch(e){}
+
+function initAdmin(){MODE="admin";document.body.dataset.mode="admin";
+ try{var d=JSON.parse(localStorage.getItem(SK));if(d){S.name=d.name||S.name;S.welcome=d.welcome||S.welcome;S.fallback=d.fallback||S.fallback;if(Array.isArray(d.cats)){S.cats=d.cats;while(S.cats.length<10)S.cats.push("")}}}catch(e){}
+ try{var u=JSON.parse(localStorage.getItem(UK));if(Array.isArray(u))U=u}catch(e){}
+ head();tabs();sets();fillTg();renderCn();renderChips();renderU();renderCounts();
+ $("tg").onchange=function(){selectTarget(this.value)};
+ selectTarget("main");
+ window.addEventListener("pagehide",function(){flush()})}
+document.addEventListener("gesturestart",function(e){e.preventDefault()});
+document.addEventListener("touchmove",function(e){if(e.touches.length>1)e.preventDefault()},{passive:false});
+head();renderChips();say(S.welcome,"bot");
+if(MODE==="admin")initAdmin();else if(window.claude&&claude.use){claude.use("user").then(function(u){if(u&&u.isOwner())initAdmin()},function(){})}
+</script></body></html>
