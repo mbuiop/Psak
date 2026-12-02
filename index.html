@@ -3,450 +3,197 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>طراح ساختمان</title>
+<meta name="theme-color" content="#7c5cff"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>مینی‌گرام</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--tx:#0f172a;--mu:#64748b;--bd:#e2e8f0;--ac:#2563eb;--wn:#b45309;--ok:#15803d;--bh:56px;--sw:400px}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0;overflow:hidden;background:#07090d;color:var(--tx);font-family:Vazirmatn,Tahoma,system-ui,sans-serif;line-height:1.6}
-#c3{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;background:#07090d}
-#chip{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;background:#fff;border-radius:20px;padding:3px 12px;font-size:13px;z-index:3}
-#tool{display:none;position:fixed;top:14px;left:14px;gap:8px;z-index:4}
-#tool button{background:#fff;border:0;border-radius:12px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer}
-#side{display:none;position:fixed;left:0;right:0;bottom:var(--bh);max-height:48vh;overflow:auto;background:var(--card);border-radius:16px 16px 0 0;padding:10px 12px 12px;z-index:5}
-#side>div{display:none}#side>div.on{display:block}
-#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:2px;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd);z-index:6;overflow-x:auto}
-#bar button{flex:1 0 54px;background:transparent;border:0;border-radius:10px;padding:3px 0;color:var(--mu);font:inherit;font-size:10.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center}
-#bar button b{font-size:17px;font-weight:400;line-height:1.3}
-#bar button.on{background:var(--ac);color:#fff}
-h2{font-size:14px;margin:0 0 8px}
-.mu{color:var(--mu);font-size:12px}
-#c2{width:100%;height:210px;display:block;border-radius:10px;background:var(--bg);touch-action:none;margin-top:6px}
-.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
-.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.row{display:flex;gap:6px;margin-top:8px}.row button{flex:1;padding:8px 0;font-size:12px}
-label{font-size:12px;color:var(--mu);display:block;margin-top:8px}
-.ck{display:flex;align-items:center;gap:8px;color:var(--tx);font-size:13px}.ck input{width:auto}
-input,select{width:100%;padding:8px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font:inherit;font-size:14px}
-input[type=range]{padding:0}input[type=color]{padding:2px;height:38px}
-button{font:inherit}
-.btn,.row button,.two button{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;cursor:pointer}
-.btn{padding:10px;font-size:14px;width:100%;margin-top:6px}.btn.p{background:var(--ac);color:#fff;border-color:var(--ac)}
-.two{display:grid;grid-template-columns:2fr 1fr;gap:6px}.two button{padding:8px}
-.shapes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.shapes button{padding:11px 0;font-size:13px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;cursor:pointer}
-.w{color:var(--wn);font-size:13px;margin:3px 0}.k{color:var(--ok);font-size:13px}
-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}td,th{padding:4px;border-top:1px solid var(--bd);text-align:right}
-#gc{text-align:center;font-size:14px;padding:8px 0;flex:2}
-#ov{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px}
-#ov img{max-width:100%;max-height:72%;border-radius:8px}#ov p{color:#fff;font-size:14px;text-align:center;margin:0}#ov button{background:#fff;border:0;border-radius:10px;padding:10px 22px;font-size:14px}
-@media (min-width:900px){
- #c3{inset:0 var(--sw) 0 0;width:auto;height:auto}
- #side{display:block;top:0;bottom:0;left:auto;right:0;width:var(--sw);max-height:none;border-radius:0;padding:16px;border-left:1px solid var(--bd)}
- #side>div{display:block!important;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--bd)}
- #bar{display:none}#tool{display:flex}#chip{right:calc(var(--sw) + 14px)}#c2{height:270px}
-}
+:root{--bg:#f6f6fb;--card:#fff;--tx:#14141f;--mu:#7a7a90;--ac:#7c5cff;--ac2:#ff5c9d;--bd:#ececf4}
+@media(prefers-color-scheme:dark){:root{--bg:#0d0d14;--card:#171722;--tx:#f2f2f8;--mu:#8d8da5;--bd:#26263a}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Vazirmatn,Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;padding:calc(14px + env(safe-area-inset-top)) 18px 12px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);font-weight:800;font-size:20px}
+header span{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;color:transparent}
+main{max-width:520px;margin:auto;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;margin:0 0 16px;overflow:hidden}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:700;font-size:14px;cursor:pointer}
+.ph small,.mu{color:var(--mu);font-weight:400;font-size:12px}
+.av{border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;color:#fff;font-weight:800;overflow:hidden;flex:none}
+.av img{width:100%;height:100%;object-fit:cover;max-height:none}
+.mw{position:relative}.card img{width:100%;display:block;max-height:480px;object-fit:cover}
+.heart{position:absolute;inset:0;display:grid;place-items:center;font-size:90px;opacity:0;pointer-events:none;color:#fff;text-shadow:0 4px 24px #0006}
+.heart.pop{animation:pop .7s}@keyframes pop{30%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1)}}
+.txt{padding:44px 24px;font-size:22px;font-weight:800;line-height:1.7;color:#fff;text-align:center;min-height:200px;display:grid;place-items:center;word-break:break-word}
+.cap{padding:2px 14px 10px;font-size:14px;line-height:1.8}
+.meta{display:flex;gap:14px;padding:10px 14px;color:var(--mu);font-size:13px;align-items:center}
+.meta button{background:none;border:0;color:inherit;font:inherit;cursor:pointer}.meta .liked{color:var(--ac2)}
+.g1{background:linear-gradient(135deg,#7c5cff,#ff5c9d)}.g2{background:linear-gradient(135deg,#00c6ff,#0072ff)}
+.g3{background:linear-gradient(135deg,#f7971e,#ff3d6e)}.g4{background:linear-gradient(135deg,#11998e,#38ef7d)}.g5{background:#14141f}
+nav{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92vw,420px);display:flex;justify-content:space-around;padding:8px;border-radius:30px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(20px);border:1px solid var(--bd);box-shadow:0 12px 40px rgba(60,40,140,.22);z-index:9}
+nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;border-radius:22px;transition:.25s;cursor:pointer}
+nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 6px 18px rgba(124,92,255,.45)}
+input,textarea{width:100%;padding:14px;border-radius:16px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;margin-bottom:10px}
+.btn{width:100%;padding:14px;border:0;border-radius:16px;color:#fff;font:inherit;font-weight:800;background:linear-gradient(135deg,var(--ac),var(--ac2));cursor:pointer}
+.btn.ghost{background:var(--card);color:var(--tx);border:1px solid var(--bd);margin-top:10px}.btn:disabled{opacity:.6}
+.chips{display:flex;gap:8px;margin-bottom:14px}.chips button{flex:1;padding:10px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--mu);font:inherit;font-weight:700}
+.chips .on{background:var(--tx);color:var(--bg)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin:16px 0}
+.stats div{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 4px;font-size:11px;color:var(--mu)}
+.stats b{display:block;font-size:18px;color:var(--tx)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.grid>div{aspect-ratio:1;border-radius:10px;overflow:hidden;position:relative;font-size:10px;color:#fff;display:flex;align-items:flex-end;padding:4px;cursor:pointer}
+.grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.grid i{position:relative;font-style:normal;text-shadow:0 1px 4px #0008}
+.styles{display:flex;gap:10px;margin-bottom:12px}.styles span{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer}.styles .on{border-color:var(--tx)}
+.up{display:grid;place-items:center;height:160px;border:2px dashed var(--bd);border-radius:20px;color:var(--mu);margin-bottom:12px;overflow:hidden;cursor:pointer;background:var(--card)}
+.up img{width:100%;height:100%;object-fit:cover}
+.bars{display:flex;gap:8px;height:150px;margin:24px 0 30px}
+.bars>div{flex:1;display:flex;align-items:flex-end;gap:2px;position:relative}
+.bars i{flex:1;border-radius:6px 6px 0 0;background:var(--ac);min-height:3px}.bars i.b2{background:var(--ac2)}
+.bars em{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:10px;color:var(--mu);font-style:normal}
+.row{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--bd)}.row:last-child{border:0}
+.th{width:44px;height:44px;border-radius:10px;overflow:hidden;position:relative;flex:none}.th img{width:100%;height:100%;object-fit:cover}
+.msg{text-align:center;color:var(--mu);padding:40px 10px;line-height:2}
+.sk{height:300px;border-radius:22px;margin-bottom:16px;background:linear-gradient(90deg,var(--card) 25%,var(--bd) 50%,var(--card) 75%);background-size:200%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200%}}
+.toast{position:fixed;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:20px;font-size:13px;z-index:30}
+.sh{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end}.sh .bg{position:absolute;inset:0;background:#0007}
+.pn{position:relative;background:var(--bg);border-radius:26px 26px 0 0;padding:12px 16px calc(20px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto;max-width:520px;width:100%;margin:auto auto 0;animation:up .25s}@keyframes up{from{transform:translateY(60px);opacity:0}}
+.hd{display:block;width:44px;height:5px;border-radius:5px;background:var(--bd);margin:0 auto 12px}
+.cm{display:flex;gap:10px;padding:8px 0;font-size:14px;line-height:1.7}.cf{display:flex;gap:8px;margin-top:10px}.cf input{margin:0}
+h3{margin:18px 0 8px;font-size:15px}
 </style>
 </head>
 <body>
-<canvas id="c3"></canvas>
-<div id="chip"></div>
-<div id="tool"><button id="tdr">🎥 پهپاد</button><button id="tun">↩️ بازگشت</button></div>
-
-<div id="side">
- <div id="s_plan"><h2>پلان طبقه‌ی <b id="fn"></b></h2>
-  <div class="row"><button id="fp">‹ پایین‌تر</button><button id="fu">بالاتر ›</button><button id="fnew">+ طبقه (کپی)</button><button id="fdel">حذف طبقه</button></div>
-  <canvas id="c2"></canvas>
-  <p class="mu" style="margin:4px 0 0">فضا را بکش · گوشه‌ی آبی = اندازه · نقطه‌ی نارنجی = چرخش · در و پنجره خودشان به دیوار می‌چسبند</p>
-  <div class="row"><button id="un">↩️ بازگشت</button><button id="cp">⧉ کپی</button><button id="rl">⟲ ۱۵°</button><button id="rr">⟳ ۱۵°</button><button id="dl_">🗑 حذف</button></div>
-  <div id="sel"></div>
-  <label>ارتفاع دیوار طبقه‌ی آخر: <b id="whv"></b></label><input type="range" id="wh" min="0.8" max="3.2" step="0.1" value="1.4">
-  <label>زیربنای طبقه‌ی فعلی (m²) — تغییر مقیاس کل ساختمان</label><div class="two"><input id="ar" type="number" inputmode="decimal"><button id="arb">اعمال</button></div></div>
- <div id="s_add"><h2>افزودن</h2><label>نوع فضا</label><select id="nt"></select><div class="shapes" id="shp"></div>
-  <div class="shapes"><button data-o="door">🚪 در</button><button data-o="win">🪟 پنجره</button><button data-o="stair">🪜 راه‌پله</button></div></div>
- <div id="s_gen"><h2>مدل‌ساز خودکار · ۹۹۹ مدل متفاوت</h2>
-  <label>الگو</label><select id="g_pre"><option value="">سفارشی</option><option value="villa">ویلا</option><option value="apt">ساختمان آپارتمانی</option><option value="mixed">مغازه‌دار + مسکونی</option><option value="tower">برج مدرن</option></select>
-  <div class="g2"><div><label>زیربنای هر طبقه (m²)</label><input id="g_area" type="number" inputmode="decimal"></div><div><label>تعداد طبقه</label><input id="g_floors" type="number" inputmode="numeric"></div>
-  <div><label>خواب (هر طبقه‌ی مسکونی)</label><input id="g_bed" type="number" inputmode="numeric"></div><div><label>سرویس (هر طبقه‌ی مسکونی)</label><input id="g_bath" type="number" inputmode="numeric"></div>
-  <div><label>مغازه‌ی همکف</label><input id="g_shop" type="number" inputmode="numeric"></div><div><label>اتاق کار (هر طبقه)</label><input id="g_office" type="number" inputmode="numeric"></div></div>
-  <label>شکل فضاها</label><select id="g_shape"><option value="rect">مستطیلی</option><option value="mix">ترکیبی (گرد، مثلثی، شش‌ضلعی)</option><option value="round">همه گرد</option></select>
-  <div class="row"><button id="g_prev">‹</button><div id="gc"></div><button id="g_next">›</button><button id="g_rnd">🎲</button></div>
-  <button class="btn p" id="g_go">ساخت طرح</button><p class="mu">هر تغییر، طرح را از نو می‌سازد؛ با «بازگشت» برمی‌گردد.</p></div>
- <div id="s_style"><h2>نما و رنگ</h2><label>سبک نما</label><select id="st_p"><option value="white">مدرن سفید</option><option value="concrete">بتن</option><option value="brick">آجری</option><option value="glass">شیشه‌ای</option><option value="dark">مشکی مدرن</option></select>
-  <div class="g5" style="grid-template-columns:repeat(3,1fr)"><div><label>دیوار</label><input type="color" id="st_w"></div><div><label>سقف و دال</label><input type="color" id="st_s"></div><div><label>شیشه</label><input type="color" id="st_g"></div></div>
-  <label class="ck"><input type="checkbox" id="st_gw"> دیوارهای شیشه‌ای</label><label class="ck"><input type="checkbox" id="st_r"> نمایش سقف</label><label class="ck"><input type="checkbox" id="st_so"> فقط تا طبقه‌ی فعلی</label></div>
- <div id="s_check"><h2>بررسی و خلاصه</h2><div id="chk"></div><table id="tb"></table><table id="tf"></table><p class="mu">طرح مفهومی و کمکی است؛ محاسبات سازه‌ای و نقشه‌ی اجرایی و تأییدیه‌ی نظام مهندسی را مهندس دارای پروانه تهیه می‌کند.</p></div>
- <div id="s_dl"><h2>دانلود تصویر</h2><button class="btn p" id="d3">تصویر سه‌بعدی (پس‌زمینه مشکی)</button><button class="btn" id="d2">تصویر پلان طبقه‌ی فعلی</button><div id="msg" class="mu" style="margin-top:8px"></div></div>
-</div>
-
-<div id="bar">
- <button data-t="home" class="on"><b>🏠</b>سه‌بعدی</button><button data-t="plan"><b>✏️</b>پلان</button><button data-t="add"><b>➕</b>افزودن</button><button data-t="gen"><b>✨</b>مدل‌ساز</button>
- <button data-t="style"><b>🎨</b>نما</button><button data-t="check"><b>✅</b>بررسی</button><button data-t="drone"><b>🎥</b>پهپاد</button><button data-t="dl"><b>⬇️</b>دانلود</button>
-</div>
-<div id="ov"><p>انگشتت را روی تصویر نگه دار و «ذخیره‌ی تصویر» را بزن</p><img id="ovimg" alt="طرح"><button id="ovx">بستن</button></div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<header><span>مینی‌گرام</span></header>
+<main id="v"></main>
+<nav id="nav"></nav>
 <script>
-const FHT = 3;
-const T = {bed: {n: "اتاق خواب", c: "#a5b4fc", min: 9}, kit: {n: "آشپزخانه", c: "#fcd34d", min: 6}, liv: {n: "پذیرایی", c: "#86efac", min: 16}, bath: {n: "سرویس", c: "#7dd3fc", min: 3},
-  hall: {n: "راهرو و لابی", c: "#e5e7eb", min: 2}, yard: {n: "حیاط و ایوان", c: "#bbf7d0", min: 0}, shop: {n: "مغازه", c: "#fdba74", min: 8}, office: {n: "اتاق کار", c: "#c4b5fd", min: 6},
-  stair: {n: "راه‌پله", c: "#cbd5e1", st: 1}, door: {n: "در", c: "#92400e", op: 1}, win: {n: "پنجره", c: "#38bdf8", op: 1}};
-const SH = {rect: {l: "▭ مستطیل", k: "rect", w: 4, h: 3}, circ: {l: "◯ دایره", k: "ngon", n: 36, w: 4, h: 4}, tri: {l: "△ مثلث", k: "ngon", n: 3, w: 4, h: 3.5},
-  dia: {l: "◇ لوزی", k: "ngon", n: 4, w: 4, h: 4}, pen: {l: "⬠ پنج‌ضلعی", k: "ngon", n: 5, w: 4, h: 4}, hex: {l: "⬡ شش‌ضلعی", k: "ngon", n: 6, w: 4, h: 4}};
-const kindOf = s => s.k === "rect" ? "rect" : ({36: "circ", 3: "tri", 4: "dia", 5: "pen", 6: "hex"}[s.n] || "circ");
-const STP = {white: {wall: "#f1f5f9", slab: "#cbd5e1", glass: "#7dd3fc", gw: 0}, concrete: {wall: "#94a3b8", slab: "#64748b", glass: "#38bdf8", gw: 0}, brick: {wall: "#b45f3c", slab: "#78716c", glass: "#93c5fd", gw: 0},
-  glass: {wall: "#7dd3fc", slab: "#334155", glass: "#38bdf8", gw: 1}, dark: {wall: "#1f2937", slab: "#0f172a", glass: "#60a5fa", gw: 0}};
-const PRE = {villa: {area: 160, floors: 2, bed: 3, bath: 2, shop: 0, office: 1, shapes: "rect", st: "white"}, apt: {area: 240, floors: 5, bed: 3, bath: 2, shop: 0, office: 0, shapes: "rect", st: "white"},
-  mixed: {area: 300, floors: 5, bed: 3, bath: 2, shop: 4, office: 0, shapes: "rect", st: "concrete"}, tower: {area: 700, floors: 14, bed: 6, bath: 4, shop: 6, office: 2, shapes: "rect", st: "glass"}};
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+// ====== تنظیمات Supabase ======
+const SUPABASE_URL = "https://dlnlvzjrzzlhzycrdecl.supabase.co";
+const SUPABASE_KEY = "sb_publishable_gpjZ4Js3gwvXnTm_9Y1HBQ_oJsjUqcC";
+// ===============================
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = s => document.querySelector(s);
+const ic = {explore:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',add:'<rect x="3" y="3" width="18" height="18" rx="6"/><path d="M12 8v8M8 12h8"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'};
+const tabs=[['explore','اکسپلور'],['add','ثبت'],['stats','تحلیلگر'],['me','حساب']];
+let tab='explore',user=null,profile=null,mode='all',page=0,selStyle='g1',file=null,af=null;
+const liked=new Set(),viewed=new Set(),cache={},SK='<div class="sk"></div><div class="sk"></div>';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fa=n=>Number(n||0).toLocaleString('fa-IR');
+const ago=t=>{const s=(Date.now()-new Date(t))/1000;return s<60?'الان':s<3600?fa(~~(s/60))+' دقیقه':s<86400?fa(~~(s/3600))+' ساعت':fa(~~(s/86400))+' روز'};
+const toast=t=>{const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2400)};
+const av=(p,s=36)=>`<div class="av" style="width:${s}px;height:${s}px;font-size:${s/2.3}px">${p?.avatar_url?`<img src="${esc(p.avatar_url)}">`:esc((p?.username||'?')[0]).toUpperCase()}</div>`;
+const comp=(f,max=1280)=>new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(b=>r(b||f),'image/jpeg',.82)};i.onerror=()=>r(f);i.src=URL.createObjectURL(f)});
+const upload=async(blob,name)=>{const p=`${user.id}/${name}_${Date.now()}.jpg`,u=await sb.storage.from('posts').upload(p,blob,{contentType:'image/jpeg'});if(u.error)throw u.error;return sb.storage.from('posts').getPublicUrl(p).data.publicUrl};
 
-/*GEN*/
-function mkRng(seed) { let a = (seed * 2654435761) >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-function tile(it, x, y, w, h, r, out) {
-  if (it.length === 1) { out.push({t: it[0].t, x, y, w, h}); return; }
-  const tot = it.reduce((a, b) => a + b.a, 0), target = 0.35 + r() * 0.3; let k = 1, best = 9;
-  for (let i = 1; i < it.length; i++) { const d = Math.abs(it.slice(0, i).reduce((a, b) => a + b.a, 0) / tot - target); if (d < best) { best = d; k = i; } }
-  const s1 = it.slice(0, k).reduce((a, b) => a + b.a, 0) / tot; let vert = w >= h; if (r() < 0.18) vert = !vert;
-  if (vert && w < 3) vert = false; if (!vert && h < 3) vert = true;
-  if (vert) { const w1 = Math.max(0.5, Math.min(w - 1.5, Math.max(1.5, Math.round(w * s1 * 2) / 2))); tile(it.slice(0, k), x, y, w1, h, r, out); tile(it.slice(k), x + w1, y, w - w1, h, r, out); }
-  else { const h1 = Math.max(0.5, Math.min(h - 1.5, Math.max(1.5, Math.round(h * s1 * 2) / 2))); tile(it.slice(0, k), x, y, w, h1, r, out); tile(it.slice(k), x, y + h1, w, h - h1, r, out); }
-}
-function genDesign(P) {
-  const r = mkRng(P.seed * 7919 + 13), A = Math.max(30, +P.area || 150), NF = clamp(Math.round(P.floors) || 1, 1, 30);
-  const asp = 1 + r() * 0.8, W = Math.max(6, Math.round(Math.sqrt(A * asp) * 2) / 2), H = Math.max(6, Math.round(A / W * 2) / 2);
-  const coreW = clamp(Math.round(Math.sqrt(A) * 0.16 * 2) / 2, 2.5, 5), coreLeft = r() < 0.5, stairTop = r() < 0.5, sh = clamp(Math.round(H * 0.45 * 2) / 2, 3, 6);
-  const cx = coreLeft ? 0 : W - coreW, rx = coreLeft ? coreW : 0, rw = W - coreW;
-  const un = (t, a) => ({t, a}), rep = (t, a, n) => Array.from({length: Math.max(0, Math.round(n) || 0)}, () => [un(t, a)]);
-  const shuf = u => { u = u.slice(); for (let i = u.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [u[i], u[j]] = [u[j], u[i]]; } return u; };
-  const lay = units => { if (!units.length) units = [[un("liv", 22)]]; const items = shuf(units).flat(), out = []; tile(items, rx, 0, rw, H, r, out); return out; };
-  const shops = Math.round(P.shop) || 0, LK = [un("liv", 22), un("kit", 10)];
-  let g, ty;
-  if (NF === 1) { g = lay([LK, ...rep("bed", 14, P.bed), ...rep("bath", 5, P.bath), ...rep("office", 9, P.office), ...rep("shop", 10, shops)]); ty = g; }
-  else {
-    g = lay(shops ? [...rep("shop", 10, shops), [un("bath", 4)]] : [LK, [un("bath", 4)], ...rep("office", 9, P.office)]);
-    ty = lay([LK, ...rep("bed", 14, P.bed), ...rep("bath", 5, P.bath), ...rep("office", 9, shops ? P.office : 0)]);
-  }
-  const core = [{t: "stair", x: cx, y: stairTop ? 0 : H - sh, w: coreW, h: sh}, {t: "hall", x: cx, y: stairTop ? sh : 0, w: coreW, h: H - sh}];
-  const conv = l => {
-    const o = {k: "rect", t: l.t, x: l.x + l.w / 2, y: l.y + l.h / 2, w: l.w, h: l.h, rot: 0}; if (l.t === "stair" || P.shapes === "rect" || l.t === "hall" || l.t === "bath" || l.t === "shop") return o;
-    const q = r(); if (P.shapes === "round") { o.k = "ngon"; o.n = 36; } else if (q < 0.2) { o.k = "ngon"; o.n = 36; } else if (q < 0.3) { o.k = "ngon"; o.n = 3; } else if (q < 0.38) { o.k = "ngon"; o.n = 6; } return o;
-  };
-  const ops = (l, o, ground) => {
-    const res = [], ex = []; if (o.k !== "rect" || l.t === "stair") return res;
-    if (l.y + l.h > H - 0.01) ex.push({s: "b", rot: 0, len: l.w}); if (l.y < 0.01) ex.push({s: "t", rot: 0, len: l.w});
-    if (l.x < 0.01) ex.push({s: "l", rot: 90, len: l.h}); if (l.x + l.w > W - 0.01) ex.push({s: "r", rot: 90, len: l.h});
-    const at = (e, t) => e.rot === 0 ? {x: l.x + t * l.w, y: e.s === "b" ? l.y + l.h : l.y} : {x: e.s === "l" ? l.x : l.x + l.w, y: l.y + t * l.h};
-    const add = (tp, e, t, w) => { const p = at(e, t); res.push({k: "rect", t: tp, x: +p.x.toFixed(2), y: +p.y.toFixed(2), w: +w.toFixed(2), h: 0.3, rot: e.rot}); };
-    let door = false;
-    ex.forEach(e => {
-      if (ground && l.t === "shop" && e.s === "b") { add("door", e, 0.5, 1.2); add("win", e, 0.2, Math.min(2.4, e.len * 0.26)); add("win", e, 0.8, Math.min(2.4, e.len * 0.26)); return; }
-      if (ground && l.t === "hall" && !door && (e.s === "b" || ex.length === 1 || e.s === "l" || e.s === "r")) { add("door", e, 0.5, 1.2); door = true; return; }
-      const n = clamp(Math.floor(e.len / 2.6), 1, 4); for (let i = 0; i < n; i++) add("win", e, (i + 0.5) / n, Math.min(l.t === "bath" ? 0.8 : 1.4, e.len / n * 0.7));
-    });
-    return res;
-  };
-  const build = (leaves, ground) => { const rooms = [], op = []; leaves.concat(core).forEach(l => { const o = conv(l); rooms.push(o); ops(l, o, ground).forEach(x => op.push(x)); }); return rooms.concat(op); };
-  const gS = build(g, true), tS = NF === 1 ? gS : build(ty, false), out = [];
-  for (let f = 0; f < NF; f++) (f === 0 ? gS : tS).forEach(s => out.push({...s, f}));
-  return {S: out, NF, W, H};
-}
-/*ENDGEN*/
+function nav(){$('#nav').innerHTML=tabs.map(([k,l])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')"><svg viewBox="0 0 24 24">${ic[k]}</svg>${l}</button>`).join('')}
+function go(t){tab=t;closeSheet();nav();({explore,add,stats,me})[t]()}
+function sheet(h){closeSheet();const d=document.createElement('div');d.className='sh';d.id='sh';d.innerHTML=`<div class="bg" onclick="closeSheet()"></div><div class="pn"><i class="hd"></i>${h}</div>`;document.body.append(d)}
+const closeSheet=()=>$('#sh')?.remove();
 
-const GP0 = {preset: "villa", ...PRE.villa, seed: 1};
-let GP = {...GP0}, ST = {...STP.white, roof: false, solo: false, p: "white"}, NF = 1, CF = 0, WH = 1.4, S = [], si = 0, tab = "home", DL = null, hist = [], drone = false;
-let az = 0.7, el = 0.92, zf = 1.55, intro = true, touched = false;
-{ const d = genDesign(GP); S = d.S; NF = d.NF; WH = 3; }
-try { const sv = JSON.parse(localStorage.getItem("hd5") || "null"); if (sv && sv.S && sv.S.length) { S = sv.S; NF = sv.NF || 1; WH = sv.WH || 1.4; ST = sv.ST || ST; GP = sv.GP || GP; } } catch (e) {}
-const $ = i => document.getElementById(i), fa = (n, d) => (+n).toLocaleString("fa-IR", {maximumFractionDigits: d == null ? 1 : d});
-const snap = v => Math.round(v * 2) / 2, desk = () => matchMedia("(min-width:900px)").matches;
-const isOp = s => !!T[s.t].op, isRoom = s => !T[s.t].op && !T[s.t].st;
+// ---------- پست‌ها ----------
+const PQ='*, profiles(username,avatar_url), comments(count)';
+function postHTML(p){cache[p.id]=p;const L=liked.has(p.id),own=p.user_id===user?.id;
+return `<div class="card" id="p${p.id}"><div class="ph" onclick="openUser('${p.user_id}')">${av(p.profiles)}<span style="flex:1">${esc(p.profiles?.username)}</span><small>${ago(p.created_at)}</small></div>
+<div class="mw" ondblclick="dbl(${p.id})">${p.image_url?`<img src="${esc(p.image_url)}" loading="lazy">`:`<div class="txt ${esc(p.style)}">${esc(p.caption)}</div>`}<b class="heart" id="h${p.id}">❤</b></div>
+<div class="meta"><button id="l${p.id}" class="${L?'liked':''}" onclick="like(${p.id})"><s style="text-decoration:none">${L?'❤️':'🤍'}</s> <u style="text-decoration:none" data-n="${p.likes}">${fa(p.likes)}</u></button><button onclick="comments(${p.id})">💬 ${fa(p.comments?.[0]?.count)}</button><button onclick="share(${p.id})">↗</button><span style="margin-inline-start:auto">👁 ${fa(p.views)}</span>${own?`<button onclick="del(${p.id})">🗑</button>`:''}</div>
+${p.image_url&&p.caption?`<div class="cap">${esc(p.caption)}</div>`:''}</div>`}
+async function prep(list){if(user&&list.length){const r=await sb.from('likes').select('post_id').eq('user_id',user.id).in('post_id',list.map(p=>p.id));(r.data||[]).forEach(x=>liked.add(x.post_id))}
+list.forEach(p=>{if(!viewed.has(p.id)&&p.user_id!==user?.id){viewed.add(p.id);sb.from('post_views').insert({post_id:p.id}).then(()=>{})}})}
 
-/* ---------- هندسه ---------- */
-function pts(s) {
-  const r = s.rot * Math.PI / 180, c = Math.cos(r), n = Math.sin(r);
-  const P = s.k === "rect" ? [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(q => [q[0] * s.w / 2, q[1] * s.h / 2]) : Array.from({length: s.n}, (_, i) => { const a = 2 * Math.PI * i / s.n - Math.PI / 2; return [Math.cos(a) * s.w / 2, Math.sin(a) * s.h / 2]; });
-  return P.map(p => [s.x + p[0] * c - p[1] * n, s.y + p[0] * n + p[1] * c]);
-}
-const area = P => Math.abs(P.reduce((a, p, i) => { const q = P[(i + 1) % P.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
-const cen = P => [P.reduce((a, p) => a + p[0], 0) / P.length, P.reduce((a, p) => a + p[1], 0) / P.length];
-function inside(p, P) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > p[1]) !== (P[j][1] > p[1]) && p[0] < (P[j][0] - P[i][0]) * (p[1] - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; return c; }
-function dseg(p, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy || 1, t = clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l, 0, 1); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); }
-const dpoly = (p, P) => Math.min(...P.map((a, i) => dseg(p, a, P[(i + 1) % P.length])));
-function adj(A, B) { let n = 0; A.forEach((a, i) => { const b = A[(i + 1) % A.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]), m = Math.max(1, Math.ceil(l / 0.5)); for (let k = 0; k <= m; k++) { const p = [a[0] + (b[0] - a[0]) * k / m, a[1] + (b[1] - a[1]) * k / m]; if (dpoly(p, B) < 0.2) n++; } }); return n >= 2; }
-function over(A, B) { return [[cen(A), B], [cen(B), A]].some(q => inside(q[0], q[1]) && dpoly(q[0], q[1]) > 0.3) || A.some(p => inside(p, B) && dpoly(p, B) > 0.3) || B.some(p => inside(p, A) && dpoly(p, A) > 0.3); }
-const rooms = f => S.filter(s => s.f === f && isRoom(s));
-const total = () => S.filter(s => isRoom(s) || T[s.t].st).reduce((a, s) => a + area(pts(s)), 0);
+async function explore(){
+  $('#v').innerHTML=`<input placeholder="🔍 جستجوی کاربر (Enter)" onkeydown="if(event.key=='Enter')search(this.value)"><div class="chips"><button class="${mode=='all'?'on':''}" onclick="mode='all';explore()">همه</button><button class="${mode=='fol'?'on':''}" onclick="mode='fol';explore()">دنبال‌شده‌ها</button></div><div id="feed"></div><button class="btn ghost" id="more" onclick="load()" hidden>نمایش بیشتر</button>`;
+  page=0;load()}
+async function load(){
+  const f=$('#feed');if(!page)f.innerHTML=SK;
+  let q=sb.from('posts').select(PQ).order('created_at',{ascending:false}).range(page*8,page*8+7);
+  if(mode=='fol'){if(!user){f.innerHTML='<div class="msg">برای این بخش وارد شو</div>';return}
+    const r=await sb.from('follows').select('following_id').eq('follower_id',user.id),ids=(r.data||[]).map(x=>x.following_id);
+    if(!ids.length){f.innerHTML='<div class="msg">هنوز کسی را دنبال نکرده‌ای.<br>از جستجو کاربران را پیدا کن</div>';return}q=q.in('user_id',ids)}
+  const {data,error}=await q;
+  if(error){f.innerHTML=`<div class="msg">خطا: ${esc(error.message)}<br>کلید و فایل setup.sql را بررسی کن</div>`;return}
+  await prep(data);if(!page)f.innerHTML=data.length?'':'<div class="msg">هنوز پستی نیست ✨</div>';
+  f.insertAdjacentHTML('beforeend',data.map(postHTML).join(''));page++;$('#more').hidden=data.length<8}
+async function search(t){t=t.trim();if(!t)return explore();
+  const {data}=await sb.from('profiles').select('*').ilike('username','%'+t+'%').limit(20);$('#more').hidden=true;
+  $('#feed').innerHTML=data?.length?data.map(u=>`<div class="card ph" onclick="openUser('${u.id}')">${av(u,44)}<div><b>${esc(u.username)}</b><div class="mu">${esc(u.bio||'')}</div></div></div>`).join(''):'<div class="msg">کاربری پیدا نشد</div>'}
 
-/* ---------- تاریخچه ---------- */
-function commit() {
-  const j = JSON.stringify({S, NF, WH, ST}); if (hist[hist.length - 1] !== j) hist.push(j); if (hist.length > 40) hist.shift();
-  try { localStorage.setItem("hd5", JSON.stringify({S, NF, WH, ST, GP})); } catch (e) {}
-}
-function undo() { if (hist.length > 1) { hist.pop(); const d = JSON.parse(hist[hist.length - 1]); S = d.S; NF = d.NF; WH = d.WH; ST = d.ST; CF = clamp(CF, 0, NF - 1); si = 0; syncStyle(); refresh(); } }
-commit();
+async function like(id){if(!user)return toast('اول وارد شو');
+  const b=$('#l'+id),u=b.querySelector('u'),was=liked.has(id),n=+u.dataset.n+(was?-1:1);
+  was?liked.delete(id):liked.add(id);u.dataset.n=n;u.textContent=fa(n);b.querySelector('s').textContent=was?'🤍':'❤️';b.classList.toggle('liked',!was);
+  const r=was?await sb.from('likes').delete().eq('post_id',id).eq('user_id',user.id):await sb.from('likes').insert({post_id:id});if(r.error)toast(r.error.message)}
+function dbl(id){const h=$('#h'+id);h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');if(!liked.has(id))like(id)}
+async function del(id){if(!confirm('این پست حذف شود؟'))return;const {error}=await sb.from('posts').delete().eq('id',id);if(error)return toast(error.message);$('#p'+id)?.remove();closeSheet();toast('حذف شد')}
+async function share(id){const url=location.href.split('#')[0],p=cache[id];try{navigator.share?await navigator.share({title:'مینی‌گرام',text:p?.caption||'',url}):(await navigator.clipboard.writeText(url),toast('لینک کپی شد'))}catch(e){}}
 
-/* ---------- پلان ---------- */
-const c2 = $("c2"); let V = {x0: 0, y0: 0, s: 20}, mode = null, lock = false;
-function fit(lw, lh, pad, f) {
-  let a = 1e9, b = 1e9, c = -1e9, d = -1e9; S.filter(s => s.f === f).forEach(s => pts(s).forEach(p => { a = Math.min(a, p[0]); c = Math.max(c, p[0]); b = Math.min(b, p[1]); d = Math.max(d, p[1]); }));
-  if (a > c) { a = b = 0; c = d = 6; } const bw = Math.max(c - a, 2), bh = Math.max(d - b, 2), s = Math.min(40, (lw - 2 * pad) / bw, (lh - 2 * pad) / bh);
-  return {x0: a - ((lw - 2 * pad) / s - bw) / 2 - pad / s, y0: b - ((lh - 2 * pad) / s - bh) / 2 - pad / s, s};
-}
-const hnd = s => { const r = s.rot * Math.PI / 180, c = Math.cos(r), n = Math.sin(r), w = (lx, ly) => [s.x + lx * c - ly * n, s.y + lx * n + ly * c]; return {rs: w(s.w / 2, s.h / 2), ro: w(0, -s.h / 2 - 0.9), w}; };
-function draw2(k, lw, lh, v, ui, f) {
-  k.clearRect(0, 0, lw, lh); if (!ui) { k.fillStyle = "#fff"; k.fillRect(0, 0, lw, lh); }
-  const X = p => (p[0] - v.x0) * v.s, Y = p => (p[1] - v.y0) * v.s, path = P => { k.beginPath(); P.forEach((p, j) => j ? k.lineTo(X(p), Y(p)) : k.moveTo(X(p), Y(p))); k.closePath(); };
-  if (f > 0) { k.setLineDash([4, 4]); k.strokeStyle = "#cbd5e1"; k.lineWidth = 1.5; S.filter(s => s.f === f - 1 && !isOp(s)).forEach(s => { path(pts(s)); k.stroke(); }); k.setLineDash([]); }
-  const cur = S.map((s, i) => [s, i]).filter(q => q[0].f === f);
-  cur.filter(q => !isOp(q[0])).concat(cur.filter(q => isOp(q[0]))).forEach(q => {
-    const s = q[0], P = pts(s); path(P); k.fillStyle = T[s.t].c; k.fill(); k.strokeStyle = "#334155"; k.lineWidth = isOp(s) ? 1 : 2; k.stroke();
-    if (isOp(s)) return; const c = cen(P);
-    if (s.t === "stair") { const h = hnd(s), n = 8; k.strokeStyle = "#64748b"; k.lineWidth = 1; for (let i = 1; i < n; i++) { const a = h.w(-s.w / 2, -s.h / 2 + i * s.h / n), b = h.w(s.w / 2, -s.h / 2 + i * s.h / n); k.beginPath(); k.moveTo(X(a), Y(a)); k.lineTo(X(b), Y(b)); k.stroke(); } }
-    k.fillStyle = "#0f172a"; k.font = "11px Tahoma,sans-serif"; k.textAlign = "center"; k.fillText(T[s.t].n, X(c), Y(c)); if (isRoom(s)) k.fillText(fa(area(P)) + " m²", X(c), Y(c) + 13);
-  });
-  const s = S[si]; if (ui && s && s.f === f) {
-    path(pts(s)); k.setLineDash([6, 4]); k.strokeStyle = "#2563eb"; k.lineWidth = 2.5; k.stroke(); k.setLineDash([]);
-    const h = hnd(s); k.fillStyle = "#2563eb"; k.beginPath(); k.arc(X(h.rs), Y(h.rs), 9, 0, 7); k.fill(); k.fillStyle = "#f97316"; k.beginPath(); k.arc(X(h.ro), Y(h.ro), 9, 0, 7); k.fill();
-  }
-}
-function redraw2() {
-  const dp = Math.min(devicePixelRatio || 1, 2), lw = c2.clientWidth, lh = c2.clientHeight; if (!lw) return; c2.width = lw * dp; c2.height = lh * dp;
-  const k = c2.getContext("2d"); k.setTransform(dp, 0, 0, dp, 0, 0); if (!lock) V = fit(lw, lh, 24, CF); draw2(k, lw, lh, V, true, CF);
-}
-const wp = e => { const q = c2.getBoundingClientRect(); return [(e.clientX - q.left) / V.s + V.x0, (e.clientY - q.top) / V.s + V.y0]; };
-function snapOp(s) {
-  let best = null, bd = 0.7;
-  S.forEach(q => { if (q.f !== s.f || !isRoom(q)) return; const P = pts(q); P.forEach((a, i) => { const b = P[(i + 1) % P.length], dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy || 1, t = clamp(((s.x - a[0]) * dx + (s.y - a[1]) * dy) / l2, 0, 1), px = a[0] + t * dx, py = a[1] + t * dy, d = Math.hypot(s.x - px, s.y - py); if (d < bd) { bd = d; best = {x: px, y: py, rot: Math.round((Math.atan2(dy, dx) * 180 / Math.PI + 360) % 180)}; } }); });
-  if (best) { s.x = +best.x.toFixed(2); s.y = +best.y.toFixed(2); s.rot = best.rot; }
-}
-c2.addEventListener("pointerdown", e => {
-  const p = wp(e), s = S[si], tol = 16 / V.s; lock = true; mode = null;
-  if (s && s.f === CF) { const h = hnd(s); if (Math.hypot(p[0] - h.ro[0], p[1] - h.ro[1]) < tol) mode = {m: "ro"}; else if (Math.hypot(p[0] - h.rs[0], p[1] - h.rs[1]) < tol) mode = {m: "rs"}; }
-  if (!mode) { let f = -1; S.forEach((q, i) => { if (q.f !== CF) return; const P = pts(q); if (isOp(q) ? (dpoly(p, P) < 0.4 || inside(p, P)) : inside(p, P)) f = i; }); if (f >= 0) { si = f; mode = {m: "mv", dx: p[0] - S[f].x, dy: p[1] - S[f].y}; } }
-  if (mode) { c2.setPointerCapture(e.pointerId); refresh(true); } else lock = false;
-});
-c2.addEventListener("pointermove", e => {
-  if (!mode) return; const p = wp(e), s = S[si], r = s.rot * Math.PI / 180, c = Math.cos(r), n = Math.sin(r), mn = isOp(s) ? 0.3 : 1;
-  if (mode.m === "mv") { if (isOp(s)) { s.x = p[0] - mode.dx; s.y = p[1] - mode.dy; snapOp(s); } else { s.x = snap(p[0] - mode.dx); s.y = snap(p[1] - mode.dy); } }
-  else if (mode.m === "ro") s.rot = (Math.round(Math.atan2(p[0] - s.x, -(p[1] - s.y)) * 180 / Math.PI / 5) * 5 + 360) % 360;
-  else { const dx = p[0] - s.x, dy = p[1] - s.y; s.w = Math.max(mn, snap(2 * Math.abs(dx * c + dy * n))); s.h = Math.max(mn, snap(2 * Math.abs(-dx * n + dy * c))); }
-  refresh(true);
-});
-const endp = () => { if (mode) { mode = null; lock = false; commit(); refresh(); } };
-c2.addEventListener("pointerup", endp); c2.addEventListener("pointercancel", endp);
+async function comments(id){
+  sheet('<div id="cl">…</div>'+(user?`<div class="cf"><input id="ci" placeholder="نظر بنویس…"><button class="btn" style="width:auto;padding:0 18px" onclick="sendC(${id})">ارسال</button></div>`:'<div class="msg">برای نظر دادن وارد شو</div>'));loadC(id)}
+async function loadC(id){const {data}=await sb.from('comments').select('*, profiles(username,avatar_url)').eq('post_id',id).order('created_at');
+  $('#cl').innerHTML=data?.length?data.map(c=>`<div class="cm">${av(c.profiles,30)}<div><b>${esc(c.profiles?.username)}</b> ${esc(c.body)}</div></div>`).join(''):'<div class="msg">اولین نظر را تو بنویس</div>'}
+async function sendC(id){const b=$('#ci').value.trim();if(!b)return;const {error}=await sb.from('comments').insert({post_id:id,body:b});if(error)return toast(error.message);$('#ci').value='';loadC(id)}
 
-function drawSel() {
-  const s = S[si]; if (!s || s.f !== CF) { $("sel").innerHTML = ""; return; }
-  $("sel").innerHTML = '<div class="g2"><div><label>نوع</label><select id="f_t">' + Object.keys(T).map(k => `<option value="${k}"${s.t === k ? " selected" : ""}>${T[k].n}</option>`).join("") + "</select></div>" +
-    (isRoom(s) ? '<div><label>شکل</label><select id="f_k">' + Object.keys(SH).map(k => `<option value="${k}"${kindOf(s) === k ? " selected" : ""}>${SH[k].l}</option>`).join("") + "</select></div>" : "") + "</div>" +
-    '<div class="g5">' + [["x", "X"], ["y", "Y"], ["w", "عرض"], ["h", "طول"], ["rot", "چرخش°"]].map(f => `<div><label style="margin:0">${f[1]}</label><input id="f_${f[0]}" type="number" step="0.5" inputmode="decimal" value="${+(+s[f[0]]).toFixed(2)}"></div>`).join("") + "</div>";
-  $("f_t").onchange = function () { s.t = this.value; commit(); refresh(); };
-  if ($("f_k")) $("f_k").onchange = function () { const d = SH[this.value]; s.k = d.k; if (d.n) s.n = d.n; else delete s.n; commit(); refresh(); };
-  ["x", "y", "w", "h", "rot"].forEach(k => { const i = $("f_" + k); i.oninput = () => { const v = parseFloat(i.value) || 0; s[k] = k === "w" || k === "h" ? Math.max(0.2, v) : v; refresh(true); }; i.onchange = commit; });
-}
-$("un").onclick = $("tun").onclick = undo;
-$("cp").onclick = () => { const s = S[si]; if (!s) return; S.push({...s, x: s.x + 1, y: s.y + 1}); si = S.length - 1; commit(); refresh(); };
-$("rl").onclick = () => { const s = S[si]; if (s) { s.rot = (s.rot + 345) % 360; commit(); refresh(); } };
-$("rr").onclick = () => { const s = S[si]; if (s) { s.rot = (s.rot + 15) % 360; commit(); refresh(); } };
-$("dl_").onclick = () => { if (S[si]) { S.splice(si, 1); si = 0; commit(); refresh(); } };
-$("wh").oninput = function () { WH = parseFloat(this.value); commit(); refresh(true); };
-$("fp").onclick = () => { CF = Math.max(0, CF - 1); si = 0; refresh(); }; $("fu").onclick = () => { CF = Math.min(NF - 1, CF + 1); si = 0; refresh(); };
-$("fnew").onclick = () => { if (NF >= 40) return; S.filter(s => s.f === CF).forEach(s => S.push({...s, f: NF})); NF++; CF = NF - 1; WH = Math.max(WH, 3); commit(); refresh(); };
-$("fdel").onclick = () => { if (NF <= 1) { S = []; } else { S = S.filter(s => s.f !== CF); S.forEach(s => { if (s.f > CF) s.f--; }); NF--; CF = Math.min(CF, NF - 1); } si = 0; commit(); refresh(); };
-$("arb").onclick = () => {
-  const cur = rooms(CF).reduce((a, s) => a + area(pts(s)), 0), tg = parseFloat($("ar").value); if (!cur || !(tg > 0)) return; const k = Math.sqrt(tg / cur);
-  S.forEach(s => { s.x = +(s.x * k).toFixed(2); s.y = +(s.y * k).toFixed(2); if (!isOp(s)) { s.w = +(s.w * k).toFixed(2); s.h = +(s.h * k).toFixed(2); } }); commit(); refresh();
-};
-$("nt").innerHTML = Object.keys(T).filter(k => isRoom({t: k})).map(k => `<option value="${k}">${T[k].n}</option>`).join("");
-$("shp").innerHTML = Object.keys(SH).map(k => `<button data-s="${k}">${SH[k].l}</button>`).join("");
-function floorBox() { let mx = -1e9, a = 1e9, b = 1e9, c = -1e9; const sh = S.filter(s => s.f === CF); sh.forEach(s => pts(s).forEach(p => { mx = Math.max(mx, p[0]); a = Math.min(a, p[0]); b = Math.min(b, p[1]); c = Math.max(c, p[1]); })); return sh.length ? {r: mx, cx: (a + mx) / 2, cy: (b + c) / 2, y: (b + c) / 2} : {r: 0, cx: 3, cy: 3, y: 3}; }
-$("s_add").onclick = e => {
-  const k = e.target.getAttribute("data-s"), o = e.target.getAttribute("data-o"), fb = floorBox(); if (!k && !o) return;
-  if (k) { const d = SH[k]; S.push({k: d.k, n: d.n, t: $("nt").value, x: fb.r + d.w / 2 + 0.2, y: snap(fb.y), w: d.w, h: d.h, rot: 0, f: CF}); }
-  else if (o === "stair") S.push({k: "rect", t: "stair", x: fb.cx, y: fb.cy, w: 2.5, h: 4.5, rot: 0, f: CF});
-  else S.push({k: "rect", t: o, x: fb.cx, y: fb.cy, w: o === "door" ? 1.1 : 1.4, h: 0.3, rot: 0, f: CF});
-  si = S.length - 1; commit(); if (!desk() && tab !== "plan") setTab("plan"); else refresh();
-};
+// ---------- ورود ----------
+function authForm(){$('#v').innerHTML=`<div class="msg" style="padding-bottom:10px">برای ادامه وارد شو یا ثبت‌نام کن</div><input id="em" type="email" placeholder="ایمیل" dir="ltr"><input id="pw" type="password" placeholder="رمز عبور (حداقل ۶ کاراکتر)" dir="ltr"><button class="btn" onclick="auth('in')">ورود</button><button class="btn ghost" onclick="auth('up')">ساخت حساب جدید</button>`}
+async function auth(m){const email=$('#em').value,password=$('#pw').value;
+  const r=m==='in'?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password});
+  if(r.error)return toast(r.error.message);if(!r.data.session)return toast('ایمیل تأیید برایت ارسال شد');await init();go(tab)}
+async function init(){const {data}=await sb.auth.getSession();user=data.session?.user||null;profile=null;
+  if(user){profile=(await sb.from('profiles').select('*').eq('id',user.id).single()).data}}
 
-/* ---------- مدل‌ساز و سبک ---------- */
-let gdeb = 0;
-function genUI() { ["area", "floors", "bed", "bath", "shop", "office"].forEach(k => $("g_" + k).value = GP[k]); $("g_shape").value = GP.shapes; $("g_pre").value = GP.preset || ""; $("gc").textContent = `مدل ${fa(GP.seed, 0)} از ۹۹۹`; }
-function applyGen() { const d = genDesign(GP); S = d.S; NF = d.NF; CF = 0; si = 0; WH = NF > 1 ? 3 : 1.4; commit(); genUI(); refresh(); }
-["area", "floors", "bed", "bath", "shop", "office"].forEach(k => $("g_" + k).oninput = function () { GP[k] = parseFloat(this.value) || 0; GP.preset = ""; clearTimeout(gdeb); gdeb = setTimeout(applyGen, 350); });
-$("g_shape").onchange = function () { GP.shapes = this.value; applyGen(); };
-$("g_pre").onchange = function () { const p = PRE[this.value]; if (!p) { GP.preset = ""; return; } GP = {...GP, ...p, preset: this.value}; ST = {...ST, ...STP[p.st], p: p.st}; syncStyle(); applyGen(); };
-$("g_prev").onclick = () => { GP.seed = GP.seed <= 1 ? 999 : GP.seed - 1; applyGen(); }; $("g_next").onclick = () => { GP.seed = GP.seed >= 999 ? 1 : GP.seed + 1; applyGen(); };
-$("g_rnd").onclick = () => { GP.seed = 1 + Math.floor(Math.random() * 999); applyGen(); }; $("g_go").onclick = () => { applyGen(); if (!desk()) setTab("home"); };
-function syncStyle() { $("st_p").value = ST.p || "white"; $("st_w").value = ST.wall; $("st_s").value = ST.slab; $("st_g").value = ST.glass; $("st_gw").checked = !!ST.gw; $("st_r").checked = !!ST.roof; $("st_so").checked = !!ST.solo; }
-$("st_p").onchange = function () { ST = {...ST, ...STP[this.value], p: this.value}; syncStyle(); commit(); refresh(true); };
-[["st_w", "wall"], ["st_s", "slab"], ["st_g", "glass"]].forEach(q => $(q[0]).oninput = function () { ST[q[1]] = this.value; refresh(true); }); ["st_w", "st_s", "st_g"].forEach(i => $(i).onchange = commit);
-[["st_gw", "gw"], ["st_r", "roof"], ["st_so", "solo"]].forEach(q => $(q[0]).onchange = function () { ST[q[1]] = this.checked ? 1 : 0; commit(); refresh(); });
+// ---------- ثبت ----------
+function add(){if(!user)return authForm();file=null;
+  $('#v').innerHTML=`<label class="up"><span id="pv">📷 انتخاب عکس از گوشی (اختیاری)</span><input type="file" accept="image/*" id="f" hidden></label>
+  <div id="tp" class="txt g1" style="border-radius:20px;margin-bottom:12px;min-height:130px">متن شما اینجا…</div>
+  <textarea id="cap" rows="4" maxlength="500" placeholder="متن پست… (بدون عکس، به‌صورت کارت رنگی مدرن نمایش داده می‌شود)" oninput="$('#tp').textContent=this.value||'متن شما اینجا…'"></textarea>
+  <div class="styles">${['g1','g2','g3','g4','g5'].map(s=>`<span class="${s} ${s===selStyle?'on':''}" onclick="selStyle='${s}';$('#tp').className='txt ${s}';document.querySelectorAll('.styles span').forEach(x=>x.classList.toggle('on',x.classList.contains('${s}')))"></span>`).join('')}</div>
+  <button class="btn" id="pub" onclick="publish()">انتشار</button>`;
+  $('#f').onchange=e=>{file=e.target.files[0];if(file){$('#pv').innerHTML=`<img src="${URL.createObjectURL(file)}">`;$('#tp').style.display='none'}}}
+async function publish(){const caption=$('#cap').value.trim();if(!file&&!caption)return toast('عکس یا متن بنویس');
+  const b=$('#pub');b.disabled=true;b.textContent='در حال ارسال…';
+  try{const image_url=file?await upload(await comp(file),'post'):null;
+    const {error}=await sb.from('posts').insert({caption,image_url,style:selStyle});if(error)throw error;
+    file=null;toast('منتشر شد ✨');go('explore')}catch(e){b.disabled=false;b.textContent='انتشار';toast(e.message)}}
 
-/* ---------- بررسی ---------- */
-function check() {
-  const w = [], pre = f => NF > 1 ? `طبقه ${fa(f + 1, 0)}: ` : "";
-  let hasK = false, hasB = false, tf = "<tr><th>طبقه</th><th>فضا</th><th>مساحت</th><th>پنجره</th><th>در</th></tr>";
-  for (let f = 0; f < NF; f++) {
-    const rs = rooms(f), P = rs.map(pts), sh = S.filter(s => s.f === f); let ar = 0;
-    rs.forEach((s, i) => { const a = area(P[i]); ar += a; if (s.t === "kit") hasK = true; if (s.t === "bath") hasB = true; if (a < T[s.t].min) w.push(`${pre(f)}${T[s.t].n} (${fa(a)} m²) از حداقل پیشنهادی ${fa(T[s.t].min)} m² کوچک‌تر است.`); });
-    const ki = rs.map((s, i) => s.t === "kit" ? i : -1).filter(i => i >= 0), li = rs.map((s, i) => s.t === "liv" ? i : -1).filter(i => i >= 0);
-    if (ki.length && li.length && !ki.some(k => li.some(l => adj(P[k], P[l])))) w.push(pre(f) + "آشپزخانه به پذیرایی چسبیده نیست.");
-    for (let i = 0; i < rs.length; i++) for (let j = i + 1; j < rs.length; j++) if (over(P[i], P[j])) w.push(`${pre(f)}«${T[rs[i].t].n}» و «${T[rs[j].t].n}» هم‌پوشانی دارند.`);
-    tf += `<tr><td>${fa(f + 1, 0)}</td><td>${fa(rs.length, 0)}</td><td>${fa(ar)} m²</td><td>${fa(sh.filter(s => s.t === "win").length, 0)}</td><td>${fa(sh.filter(s => s.t === "door").length, 0)}</td></tr>`;
-  }
-  if (S.length && !hasK) w.push("آشپزخانه‌ای تعریف نشده."); if (S.length && !hasB) w.push("سرویس بهداشتی ندارد.");
-  const more = w.length - 12; $("chk").innerHTML = w.length ? w.slice(0, 12).map(m => `<div class="w">⚠ ${m}</div>`).join("") + (more > 0 ? `<div class="mu">… و ${fa(more, 0)} مورد دیگر</div>` : "") : '<div class="k">✓ مشکل مشخصی در کنترل‌های اولیه پیدا نشد.</div>';
-  $("tb").innerHTML = "<tr><th>فضا (طبقه‌ی فعلی)</th><th>ابعاد</th><th>مساحت</th></tr>" + rooms(CF).map(s => `<tr><td>${T[s.t].n}</td><td>${fa(s.w)} × ${fa(s.h)}</td><td>${fa(area(pts(s)))} m²</td></tr>`).join("");
-  $("tf").innerHTML = tf + `<tr><th colspan="2">جمع زیربنا</th><th colspan="3">${fa(total())} m²</th></tr>`;
-  $("chip").textContent = `${fa(NF, 0)} طبقه · زیربنا: ${fa(total())} m²`;
-}
+// ---------- حساب / پروفایل ----------
+const me=()=>user?openUser(user.id):authForm();
+async function openUser(uid){closeSheet();tab=uid===user?.id?'me':tab;nav();$('#v').innerHTML=SK;
+  const [pr,ps,f1,f2,fl]=await Promise.all([sb.from('profiles').select('*').eq('id',uid).single(),
+    sb.from('posts').select(PQ).eq('user_id',uid).order('created_at',{ascending:false}),
+    sb.from('follows').select('*',{count:'exact',head:true}).eq('following_id',uid),
+    sb.from('follows').select('*',{count:'exact',head:true}).eq('follower_id',uid),
+    user?sb.from('follows').select('*').eq('follower_id',user.id).eq('following_id',uid):{data:[]}]);
+  const P=ps.data||[],own=uid===user?.id,u=pr.data;await prep(P);P.forEach(p=>cache[p.id]=p);
+  const views=P.reduce((a,p)=>a+p.views,0),isF=!!fl.data?.length;
+  $('#v').innerHTML=`<div style="display:flex;align-items:center;gap:14px;margin-top:8px">${av(u,68)}<div style="flex:1"><b>${esc(u?.username)}</b><div class="mu">${esc(u?.bio||'')}</div></div></div>
+  <div class="stats"><div><b>${fa(P.length)}</b>پست</div><div><b id="fc">${fa(f1.count)}</b>فالوور</div><div><b>${fa(f2.count)}</b>فالوینگ</div><div><b>${fa(views)}</b>بازدید</div></div>
+  ${own?`<button class="btn" onclick="editP()">ویرایش پروفایل</button>`:`<button class="btn ${isF?'ghost':''}" style="margin:0" data-f="${isF?1:0}" data-n="${f1.count||0}" onclick="follow('${uid}',this)">${isF?'دنبال می‌کنی ✓':'دنبال کردن'}</button>`}
+  <div class="grid" style="margin-top:16px">${P.map(p=>`<div class="${p.image_url?'':esc(p.style)}" onclick="sheet(postHTML(cache[${p.id}]))">${p.image_url?`<img src="${esc(p.image_url)}">`:''}<i>👁 ${fa(p.views)}</i></div>`).join('')||'<div class="msg" style="grid-column:1/-1">هنوز پستی نیست</div>'}</div>
+  ${own?`<button class="btn ghost" onclick="sb.auth.signOut().then(()=>{user=null;profile=null;go('me')})">خروج</button>`:''}`}
+async function follow(uid,b){if(!user)return toast('اول وارد شو');const was=b.dataset.f=='1';b.disabled=true;
+  const r=was?await sb.from('follows').delete().eq('follower_id',user.id).eq('following_id',uid):await sb.from('follows').insert({following_id:uid});
+  b.disabled=false;if(r.error)return toast(r.error.message);
+  const n=+b.dataset.n+(was?-1:1);b.dataset.n=n;b.dataset.f=was?0:1;$('#fc').textContent=fa(n);b.textContent=was?'دنبال کردن':'دنبال می‌کنی ✓';b.classList.toggle('ghost',!was)}
+function editP(){sheet(`<h3>ویرایش پروفایل</h3><label class="up" style="height:100px"><span id="ap">${av(profile,64)}</span><input type="file" accept="image/*" id="af" hidden></label><input id="un" value="${esc(profile?.username)}" placeholder="نام کاربری" dir="ltr"><textarea id="bi" rows="3" maxlength="150" placeholder="بیو">${esc(profile?.bio)}</textarea><button class="btn" onclick="saveP()">ذخیره</button>`);
+  $('#af').onchange=e=>{af=e.target.files[0];if(af)$('#ap').innerHTML=`<img src="${URL.createObjectURL(af)}" style="width:72px;height:72px;border-radius:50%">`}}
+async function saveP(){try{let avatar_url=profile?.avatar_url;if(af)avatar_url=await upload(await comp(af,400),'av');
+  const {error}=await sb.from('profiles').update({username:$('#un').value.trim(),bio:$('#bi').value.trim(),avatar_url}).eq('id',user.id);if(error)throw error;
+  af=null;await init();toast('ذخیره شد ✓');openUser(user.id)}catch(e){toast(e.message)}}
 
-/* ---------- مدل سه‌بعدی مشترک ---------- */
-function model() {
-  const F = [], B = [], LB = [], t = 0.14, NFv = ST.solo ? CF + 1 : NF, vis = s => s.f < NFv; let a = 1e9, b = 1e9, c = -1e9, d = -1e9, Hh = 3;
-  S.forEach(s => { if (vis(s)) pts(s).forEach(p => { a = Math.min(a, p[0]); c = Math.max(c, p[0]); b = Math.min(b, p[1]); d = Math.max(d, p[1]); }); }); if (a > c) { a = b = 0; c = d = 4; }
-  const ox = (a + c) / 2, oz = (b + d) / 2;
-  S.forEach(s => {
-    if (!vis(s)) return; const P = pts(s).map(p => [p[0] - ox, p[1] - oz]), rad = s.rot * Math.PI / 180, cs = Math.cos(rad), sn = Math.sin(rad), cx = s.x - ox, cz = s.y - oz, base = s.f * FHT, wh = s.f === NFv - 1 ? WH : FHT, L = s.f;
-    if (isOp(s)) { const sill = s.t === "win" ? 0.9 : 0, hg = Math.min(s.t === "win" ? 1.2 : 2.1, wh - sill - 0.05); if (hg < 0.25) return; B.push({w: s.w, h: hg, d: 0.24, x: cx, y: base + 0.1 + sill + hg / 2, z: cz, r: -rad, c: s.t === "win" ? ST.glass : "#7c4a24", L, a: s.t === "win" ? 1 : 0}); return; }
-    F.push({P, c: T[s.t].c, y: base, d: 0.1, L});
-    const f = (w, h, dd, lx, lz, col) => B.push({w, h, d: dd, x: cx + lx * cs - lz * sn, y: base + 0.1 + h / 2, z: cz + lx * sn + lz * cs, r: -rad, c: col, L});
-    if (s.t === "stair") { const n = Math.ceil(FHT / 0.19), rs = FHT / n; for (let i = 0; i < n; i++) { const h = (i + 1) * rs, lz = -s.h / 2 + (i + 0.5) * s.h / n; B.push({w: Math.max(0.3, s.w - 0.1), h, d: s.h / n, x: cx - lz * sn, y: base + 0.1 + h / 2, z: cz + lz * cs, r: -rad, c: i % 2 ? "#b6c2d3" : "#cbd5e1", L}); } return; }
-    const wl = s.t === "yard" ? Math.min(0.5, wh) : wh;
-    P.forEach((p, i) => { const q = P[(i + 1) % P.length], dx = q[0] - p[0], dz = q[1] - p[1]; B.push({w: Math.hypot(dx, dz) + t, h: wl, d: t, x: (p[0] + q[0]) / 2, y: base + 0.1 + wl / 2, z: (p[1] + q[1]) / 2, r: -Math.atan2(dz, dx), c: ST.wall, L, a: ST.gw ? 1 : 0}); });
-    const m = Math.min(s.w, s.h);
-    if (s.t === "bed") f(Math.min(1.7, m * 0.5), 0.45, Math.min(2.1, m * 0.6), 0, 0, "#6366f1");
-    if (s.t === "liv") { f(Math.min(2.2, s.w * 0.4), 0.5, 0.9, 0, s.h * 0.22, "#16a34a"); f(1.2, 0.3, 0.7, 0, -s.h * 0.05, "#78350f"); }
-    if (s.t === "kit") f(s.w * 0.6, 0.9, 0.6, 0, -s.h * 0.28, "#b45309");
-    if (s.t === "bath") f(Math.min(1.7, s.w * 0.6), 0.5, 0.8, 0, -s.h * 0.2, "#ffffff");
-    if (ST.roof && s.f === NFv - 1) F.push({P, c: ST.slab, y: base + 0.1 + wl, d: 0.15, L, top: 1});
-    Hh = Math.max(Hh, base + 0.1 + wl); if (s.f === CF) LB.push({t: T[s.t].n, x: cx, y: base + wl + 0.6, z: cz});
-  });
-  return {F, B, LB, W: c - a, H: d - b, Hh};
-}
+// ---------- تحلیلگر ----------
+async function stats(){if(!user)return authForm();$('#v').innerHTML=SK;
+  const [a,r]=await Promise.all([sb.rpc('my_analytics'),sb.from('posts').select('*').eq('user_id',user.id).order('views',{ascending:false})]);
+  if(a.error)return $('#v').innerHTML=`<div class="msg">${esc(a.error.message)}<br>فایل setup.sql را دوباره اجرا کن</div>`;
+  const d=a.data,P=r.data||[],V=P.reduce((s,p)=>s+p.views,0),L=P.reduce((s,p)=>s+p.likes,0),rate=V?((L+d.comments)/V*100).toFixed(1):0,
+  w=d.daily.reduce((s,x)=>s+x.views,0),mx=Math.max(1,...d.daily.flatMap(x=>[x.views,x.likes])),best=[...d.daily].sort((x,y)=>y.views-x.views)[0],
+  dn=(x,o)=>new Date(x+'T00:00:00').toLocaleDateString('fa-IR',o);
+  $('#v').innerHTML=`<h3>تحلیل عملکرد</h3>
+  <div class="stats"><div><b>${fa(V)}</b>بازدید کل</div><div><b>${fa(L)}</b>لایک</div><div><b>${fa(d.comments)}</b>نظر</div><div><b>${fa(rate)}٪</b>تعامل</div></div>
+  <div class="stats" style="margin-top:0;grid-template-columns:repeat(3,1fr)"><div><b>${fa(d.followers)}</b>فالوور</div><div><b>${fa(d.following)}</b>فالوینگ</div><div><b>${fa(w)}</b>بازدید ۷ روز</div></div>
+  <div class="card" style="padding:14px"><b style="font-size:14px">۷ روز اخیر</b> <span class="mu">🟣 بازدید 🩷 لایک</span>
+  <div class="bars">${d.daily.map(x=>`<div><i style="height:${x.views/mx*100}%"></i><i class="b2" style="height:${x.likes/mx*100}%"></i><em>${dn(x.day,{weekday:'short'})}</em></div>`).join('')}</div>
+  <div class="mu">${best&&best.views?`💡 بهترین روز: ${dn(best.day,{weekday:'long'})} با ${fa(best.views)} بازدید`:'💡 هنوز داده کافی نیست؛ پست بگذار و صبر کن'}</div></div>
+  <h3>پربازدیدترین پست‌ها</h3><div class="card">${P.slice(0,5).map(p=>`<div class="row"><div class="th ${p.image_url?'':esc(p.style)}">${p.image_url?`<img src="${esc(p.image_url)}">`:''}</div><div style="flex:1;font-size:13px">${esc((p.caption||'پست تصویری').slice(0,40))}</div><small class="mu">👁 ${fa(p.views)} ❤ ${fa(p.likes)}</small></div>`).join('')||'<div class="msg">پستی نیست</div>'}</div>`}
 
-/* ---------- صحنه‌ی WebGL ---------- */
-const ok3 = typeof THREE !== "undefined", c3 = $("c3"); let sc3, cam, rend, G, BOX, SOLID, GLASS, raf = 0, t0 = 0, BW = 8, BH = 8, BT = 3, nb = 0; const MAT = {}, LBL = {};
-const pr = () => Math.min(devicePixelRatio || 1, 2);
-function init3() {
-  sc3 = new THREE.Scene(); rend = new THREE.WebGLRenderer({canvas: c3, antialias: pr() < 2, powerPreference: "high-performance"}); rend.setPixelRatio(pr()); rend.setClearColor(0x07090d);
-  cam = new THREE.PerspectiveCamera(40, 1, 0.1, 600); sc3.add(new THREE.HemisphereLight(0xffffff, 0x3a4458, 1.0)); const d = new THREE.DirectionalLight(0xffffff, 0.6); d.position.set(8, 16, 7); sc3.add(d);
-  const g = new THREE.GridHelper(160, 160, 0x263041, 0x151c28); g.position.y = -0.02; sc3.add(g); G = new THREE.Group(); sc3.add(G); BOX = new THREE.BoxGeometry(1, 1, 1);
-  SOLID = new THREE.MeshLambertMaterial({color: 0xffffff}); GLASS = new THREE.MeshLambertMaterial({color: 0xffffff, transparent: true, opacity: 0.6, depthWrite: false}); resize3();
-  const ptr = {}; let pd = 0;
-  c3.addEventListener("pointerdown", e => { touched = true; drone = false; markDrone(); ptr[e.pointerId] = {x: e.clientX, y: e.clientY}; c3.setPointerCapture(e.pointerId); pd = 0; });
-  c3.addEventListener("pointermove", e => {
-    const p = ptr[e.pointerId]; if (!p) return; const ids = Object.keys(ptr);
-    if (ids.length >= 2) { const o = ptr[ids[0] == e.pointerId ? ids[1] : ids[0]], dd = Math.hypot(e.clientX - o.x, e.clientY - o.y); if (pd > 0) zf = clamp(zf * pd / dd, 0.2, 3); pd = dd; }
-    else { az -= (e.clientX - p.x) * 0.008; el = clamp(el + (e.clientY - p.y) * 0.008, 0.12, 1.5); } p.x = e.clientX; p.y = e.clientY; need();
-  });
-  const up = e => { delete ptr[e.pointerId]; pd = 0; }; c3.addEventListener("pointerup", up); c3.addEventListener("pointercancel", up);
-  c3.addEventListener("wheel", e => { e.preventDefault(); touched = true; zf = clamp(zf * (e.deltaY > 0 ? 1.08 : 0.92), 0.2, 3); need(); }, {passive: false});
-}
-function resize3() { if (ok3) { rend.setSize(c3.clientWidth, c3.clientHeight, false); need(); } }
-function need() { if (ok3 && !raf) raf = requestAnimationFrame(tick); }
-function tick(ts) {
-  raf = 0; if (!t0) t0 = ts;
-  if (intro) { const u = Math.min(1, (ts - t0) / 3200), e = u * u * (3 - 2 * u); az = 0.7 - 1.4 * (1 - e); el = 0.92 + 0.45 * (1 - e); zf = 1.55 + 0.9 * (1 - e); if (u >= 1 || touched) intro = false; }
-  else if (drone) { az += 0.0035; el = 0.82 + 0.12 * Math.sin(ts / 3500); zf = 1.6 + 0.12 * Math.sin(ts / 5200); }
-  place(c3.clientWidth, c3.clientHeight, false); rend.render(sc3, cam); if (intro || drone) need();
-}
-function place(w, h, plain) {
-  const asp = w / h, sz = Math.max(BW, BH, BT * 0.9), r = sz * 1.45 * zf / Math.min(1, asp * 1.15), ty = BT * 0.35;
-  cam.position.set(r * Math.cos(el) * Math.sin(az), ty + r * Math.sin(el), r * Math.cos(el) * Math.cos(az)); cam.lookAt(0, ty, 0); cam.aspect = asp;
-  if (!plain && !desk() && tab !== "home") cam.setViewOffset(w, h, 0, h * 0.14, w, h); else cam.clearViewOffset(); cam.updateProjectionMatrix();
-}
-const mat = (c, ds) => MAT[c + ds] || (MAT[c + ds] = new THREE.MeshLambertMaterial({color: c, side: ds ? 2 : 0}));
-function label(txt, x, y, z) {
-  if (!LBL[txt]) { const c = document.createElement("canvas"); c.width = 384; c.height = 96; const k = c.getContext("2d"); k.fillStyle = "rgba(255,255,255,.93)"; k.fillRect(0, 0, 384, 96); k.fillStyle = "#111"; k.font = "bold 48px Tahoma,sans-serif"; k.textAlign = "center"; k.fillText(txt, 192, 64); LBL[txt] = new THREE.SpriteMaterial({map: new THREE.CanvasTexture(c)}); }
-  const s = new THREE.Sprite(LBL[txt]); s.scale.set(2.1, 0.52, 1); s.position.set(x, y, z); G.add(s);
-}
-function inst(list, glass) {
-  if (!list.length) return; const im = new THREE.InstancedMesh(BOX, glass ? GLASS : SOLID, list.length), o = new THREE.Object3D(), col = new THREE.Color();
-  list.forEach((b, i) => { o.position.set(b.x, b.y, b.z); o.rotation.set(0, b.r, 0); o.scale.set(b.w, b.h, b.d); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, col.set(b.c)); });
-  im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.frustumCulled = false; G.add(im);
-}
-function build3() {
-  if (!ok3) return; G.children.forEach(o => { if (o.geometry && o.geometry !== BOX) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); }); G.clear();
-  const M = model(); BW = M.W; BH = M.H; BT = M.Hh; nb = M.B.length;
-  M.F.forEach(f => { const sh = new THREE.Shape(); f.P.forEach((p, i) => i ? sh.lineTo(p[0], -p[1]) : sh.moveTo(p[0], -p[1])); const g = new THREE.ExtrudeGeometry(sh, {depth: f.d, bevelEnabled: false}); g.rotateX(-Math.PI / 2); const m = new THREE.Mesh(g, mat(f.c, 1)); m.position.y = f.y; G.add(m); });
-  inst(M.B.filter(o => !o.a), false); inst(M.B.filter(o => o.a), true); M.LB.forEach(l => label(l.t, l.x, l.y, l.z)); need();
-}
-
-/* ---------- تصویر دانلودی (دوبعدی مایل) ---------- */
-function drawIso(k, W, H) {
-  const M = model(), cs = Math.cos(az), sn = Math.sin(az), ce = Math.cos(el), se = Math.sin(el), dv = [sn * ce, se, cs * ce], rt = [cs, 0, -sn], up = [-se * sn, ce, -se * cs];
-  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sp = [];
-  M.B.forEach(o => { const n = Math.ceil(o.w / 1.4); if (n < 2) { sp.push(o); return; } for (let i = 0; i < n; i++) { const lx = -o.w / 2 + (i + 0.5) * o.w / n; sp.push({...o, w: o.w / n, x: o.x + lx * Math.cos(o.r), z: o.z - lx * Math.sin(o.r)}); } });
-  const cor = (o, a, b, c) => { const x = a * o.w / 2, z = c * o.d / 2; return [o.x + x * Math.cos(o.r) + z * Math.sin(o.r), o.y + b * o.h / 2, o.z - x * Math.sin(o.r) + z * Math.cos(o.r)]; };
-  let a = 1e9, b = 1e9, c = -1e9, d = -1e9; const ext = p => { const X = dot(p, rt), Y = dot(p, up); a = Math.min(a, X); c = Math.max(c, X); b = Math.min(b, Y); d = Math.max(d, Y); };
-  M.F.forEach(f => f.P.forEach(p => ext([p[0], f.y + f.d, p[1]]))); sp.forEach(o => [-1, 1].forEach(x => [-1, 1].forEach(y => [-1, 1].forEach(z => ext(cor(o, x, y, z))))));
-  const sc = Math.min(W * 0.9 / (c - a || 1), H * 0.86 / (d - b || 1)), mx = (a + c) / 2, my = (b + d) / 2, pj = p => [(dot(p, rt) - mx) * sc + W / 2, -(dot(p, up) - my) * sc + H / 2];
-  const g = k.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#05070b"); g.addColorStop(1, "#141b29"); k.fillStyle = g; k.fillRect(0, 0, W, H);
-  const FS = [[[0, 1, 0], [[-1, 1, -1], [1, 1, -1], [1, 1, 1], [-1, 1, 1]], 1], [[1, 0, 0], [[1, -1, -1], [1, -1, 1], [1, 1, 1], [1, 1, -1]], 0.78], [[-1, 0, 0], [[-1, -1, 1], [-1, -1, -1], [-1, 1, -1], [-1, 1, 1]], 0.66],
-    [[0, 0, 1], [[-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]], 0.88], [[0, 0, -1], [[1, -1, -1], [-1, -1, -1], [-1, 1, -1], [1, 1, -1]], 0.72]];
-  const poly = f => { k.beginPath(); f.P.forEach((p, i) => { const q = pj([p[0], f.y + f.d, p[1]]); i ? k.lineTo(q[0], q[1]) : k.moveTo(q[0], q[1]); }); k.closePath(); k.fillStyle = f.c; k.fill(); };
-  const box = o => {
-    const col = parseInt(o.c.slice(1), 16), R = col >> 16 & 255, Gc = col >> 8 & 255, Bc = col & 255, cr = Math.cos(o.r), sr = Math.sin(o.r);
-    FS.forEach(f => {
-      if (dot([f[0][0] * cr + f[0][2] * sr, f[0][1], -f[0][0] * sr + f[0][2] * cr], dv) <= 0) return;
-      k.beginPath(); f[1].forEach((q, i) => { const p = pj(cor(o, q[0], q[1], q[2])); i ? k.lineTo(p[0], p[1]) : k.moveTo(p[0], p[1]); }); k.closePath();
-      k.fillStyle = `rgba(${Math.round(R * f[2])},${Math.round(Gc * f[2])},${Math.round(Bc * f[2])},${o.a ? 0.6 : 1})`; k.fill(); k.strokeStyle = "rgba(0,0,0,.16)"; k.lineWidth = 1; k.stroke();
-    });
-  };
-  const lv = [...new Set([...M.F.map(f => f.L), ...M.B.map(o => o.L)])].sort((p, q) => p - q);
-  lv.forEach(L => { M.F.filter(f => f.L === L && !f.top).forEach(poly); sp.filter(o => o.L === L).sort((p, q) => dot([p.x, p.y, p.z], dv) - dot([q.x, q.y, q.z], dv)).forEach(box); M.F.filter(f => f.L === L && f.top).forEach(poly); });
-  k.font = "bold 34px Tahoma,sans-serif"; k.textAlign = "center"; k.textBaseline = "middle";
-  M.LB.forEach(l => { const p = pj([l.x, l.y, l.z]), w = k.measureText(l.t).width + 28; k.fillStyle = "rgba(255,255,255,.94)"; k.fillRect(p[0] - w / 2, p[1] - 26, w, 52); k.fillStyle = "#111827"; k.fillText(l.t, p[0], p[1] + 2); }); k.textBaseline = "alphabetic";
-}
-function frame(W, H, dark, body) {
-  const agg = {}; S.filter(isRoom).forEach(s => { const o = agg[s.t] || (agg[s.t] = {n: 0, a: 0}); o.n++; o.a += area(pts(s)); }); const ks = Object.keys(agg);
-  const rows = Math.ceil(ks.length / 3), fh = 40 + rows * 46 + 60, out = document.createElement("canvas"); out.width = W; out.height = H + fh;
-  const k = out.getContext("2d"); k.fillStyle = dark ? "#0b0d12" : "#fff"; k.fillRect(0, 0, W, out.height); body(k);
-  const y0 = H + 14, cw = (W - 120) / 3; k.direction = "rtl"; k.textAlign = "right"; k.font = "28px Tahoma,sans-serif";
-  ks.forEach((t, i) => { const cx = W - 60 - (i % 3) * cw, cy = y0 + 44 + Math.floor(i / 3) * 46; k.fillStyle = T[t].c; k.fillRect(cx - 28, cy - 24, 28, 28); k.fillStyle = dark ? "#e2e8f0" : "#111827"; k.fillText(`${T[t].n} ×${fa(agg[t].n, 0)} — ${fa(agg[t].a, 0)} m²`, cx - 42, cy); });
-  k.fillStyle = dark ? "#94a3b8" : "#6b7280"; k.font = "22px Tahoma,sans-serif"; k.textAlign = "center"; k.fillText(`${fa(NF, 0)} طبقه · زیربنای کل: ${fa(total(), 0)} m² · طرح مفهومی؛ نقشه‌ی اجرایی را مهندس دارای پروانه تهیه می‌کند`, W / 2, out.height - 20);
-  return out;
-}
-$("d3").onclick = () => { const W = 2000, H = 1300; save(frame(W, H, true, k => drawIso(k, W, H)), "building-3d.png"); };
-$("d2").onclick = () => { const tmp = document.createElement("canvas"); tmp.width = 1500; tmp.height = 1000; const k = tmp.getContext("2d"); k.scale(2.5, 2.5); draw2(k, 600, 400, fit(600, 400, 20, CF), false, CF); save(frame(1500, 1000, false, c => c.drawImage(tmp, 0, 0)), `plan-floor-${CF + 1}.png`); };
-
-/* ---------- ذخیره ---------- */
-function getDL() { if (DL) return Promise.resolve(DL); if (!window.claude || !claude.use) return Promise.resolve(null); return claude.use("downloads").then(d => (DL = d)).catch(() => null); }
-function save(canvas, name) {
-  const msg = $("msg"); msg.textContent = "در حال آماده‌سازی…";
-  canvas.toBlob(bl => { if (!bl) { msg.textContent = "ساخت تصویر ناموفق بود."; return; }
-    getDL().then(d => { if (!d) return fallback(canvas, bl, name); d.save({filename: name, data: bl}).then(() => { msg.textContent = "ذخیره شد."; }).catch(e => { if (e && e.code === "declined") msg.textContent = "ذخیره لغو شد."; else fallback(canvas, bl, name); }); });
-  }, "image/png");
-}
-function fallback(canvas, bl, name) {
-  try { const f = new File([bl], name, {type: "image/png"}); if (navigator.canShare && navigator.canShare({files: [f]})) { navigator.share({files: [f], title: "طرح ساختمان"}).then(() => { $("msg").textContent = ""; }).catch(e => { if (!e || e.name !== "AbortError") showOv(canvas); else $("msg").textContent = ""; }); return; } } catch (e) {}
-  showOv(canvas);
-}
-function showOv(canvas) { $("msg").textContent = ""; $("ovimg").src = canvas.toDataURL("image/jpeg", 0.92); $("ov").style.display = "flex"; }
-$("ovx").onclick = () => { $("ov").style.display = "none"; $("ovimg").removeAttribute("src"); };
-
-/* ---------- نوار پایین ---------- */
-const bar = $("bar");
-function markDrone() { bar.querySelector('[data-t="drone"]').classList.toggle("on", drone); $("tdr").textContent = drone ? "⏹ توقف پهپاد" : "🎥 پهپاد"; }
-function toggleDrone() { drone = !drone; intro = false; touched = true; markDrone(); need(); }
-function setTab(t) {
-  if (t === "drone") { toggleDrone(); return; } tab = t === tab ? "home" : t; $("side").style.display = tab === "home" && !desk() ? "none" : "block";
-  ["plan", "add", "gen", "style", "check", "dl"].forEach(n => $("s_" + n).classList.toggle("on", tab === n));
-  bar.querySelectorAll("button").forEach(b => { if (b.dataset.t !== "drone") b.classList.toggle("on", b.dataset.t === tab); }); refresh(); need();
-}
-bar.querySelectorAll("button").forEach(b => b.onclick = () => setTab(b.dataset.t)); $("tdr").onclick = toggleDrone;
-let rb = false;
-function refresh(light) {
-  if (rb) return; rb = true;
-  requestAnimationFrame(() => {
-    rb = false; check(); redraw2(); if (!light) drawSel(); $("fn").textContent = `${fa(CF + 1, 0)} از ${fa(NF, 0)}`; $("whv").textContent = fa(WH) + " متر"; $("wh").value = WH;
-    if (document.activeElement !== $("ar")) $("ar").value = +rooms(CF).reduce((a, s) => a + area(pts(s)), 0).toFixed(1);
-    if (!(light && nb > 400)) build3();
-  });
-}
-function layout() { document.documentElement.style.setProperty("--bh", bar.offsetHeight + "px"); $("side").style.display = desk() || tab !== "home" ? "block" : "none"; }
-addEventListener("resize", () => { layout(); resize3(); redraw2(); });
-layout(); genUI(); syncStyle(); if (ok3) init3(); else document.body.insertAdjacentHTML("afterbegin", '<p style="color:#fff;padding:60px 16px">برای نمای سه‌بعدی، کتابخانه‌ی three.js لازم است و بارگذاری نشد (اینترنت لازم است).</p>');
-refresh(); getDL();
+init().then(()=>go('explore'));
 </script>
 </body>
 </html>
