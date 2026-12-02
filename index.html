@@ -1,239 +1,199 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#7c5cff"><title>مینی‌گرام</title>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7c5cff"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>مینی‌گرام</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <style>
-:root{--bg:#fff;--tx:#111;--mu:#737373;--bd:#dbdbdb;--sf:#efefef;--bl:#0095f6;--rd:#ed4956;--g:linear-gradient(45deg,#f9a825,#ff3d6e,#7c5cff)}
-@media(prefers-color-scheme:dark){:root{--bg:#000;--tx:#f5f5f5;--mu:#a8a8a8;--bd:#262626;--sf:#1a1a1a}}
+:root{--bg:#f6f6fb;--card:#fff;--tx:#14141f;--mu:#7a7a90;--ac:#7c5cff;--ac2:#ff5c9d;--bd:#ececf4}
+@media(prefers-color-scheme:dark){:root{--bg:#0d0d14;--card:#171722;--tx:#f2f2f8;--mu:#8d8da5;--bd:#26263a}}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-body{font-family:Vazirmatn,Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:14px;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
-button,input,textarea{font:inherit;color:inherit}a{color:inherit;text-decoration:none}main{max-width:520px;margin:auto}.pad{padding:0 14px}.mu{color:var(--mu);font-size:12px}
-.i{width:22px;height:22px;flex:none}
-header.top{position:sticky;top:0;z-index:8;display:flex;gap:10px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:var(--bg);border-bottom:1px solid var(--bd)}
-.logo{font-weight:900;font-size:19px;background:var(--g);-webkit-background-clip:text;color:transparent;white-space:nowrap}
-.sb{flex:1;position:relative}.sb input{width:100%;border:0;outline:0;background:var(--sf);border-radius:12px;padding:9px 36px 9px 12px}.sb .i{position:absolute;right:11px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--mu)}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:9;display:flex;justify-content:center;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
-nav a{flex:1;max-width:130px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 8px;color:var(--mu);font-size:10.5px;position:relative}
-nav a .i{width:25px;height:25px}nav a.on{color:var(--tx);font-weight:700}nav a.on .i{stroke-width:2.6}
-nav a.on::before{content:"";position:absolute;top:-1px;width:28px;height:3px;border-radius:0 0 4px 4px;background:var(--g)}
-.ic{background:none;border:0;padding:6px;cursor:pointer;display:grid;place-items:center}
-.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:700;background:var(--bl);color:#fff;cursor:pointer}.btn.g{background:var(--sf);color:var(--tx)}.btn.w{width:100%}.btn:disabled{opacity:.5}
-.pub{background:none;border:0;color:var(--bl);font-weight:800;cursor:pointer;padding:6px 8px}.pub:disabled{opacity:.5}
-.in{display:block;width:100%;border:0;border-bottom:1px solid var(--bd);background:transparent;padding:14px;outline:0;resize:none}
-.av{border-radius:50%;background:var(--g);display:grid;place-items:center;color:#fff;font-weight:800;overflow:hidden;flex:none}.av img{width:100%;height:100%;object-fit:cover}
-.post{border-bottom:1px solid var(--bd);padding-bottom:12px;position:relative}
-.ph{display:flex;align-items:center;justify-content:space-between;padding:10px 12px}
-.who{display:flex;gap:10px;align-items:center;cursor:pointer;font-size:13.5px}.who small{display:block;color:var(--mu);font-size:11px}
-.mn{position:relative}.menu{position:absolute;left:0;top:36px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;box-shadow:0 10px 30px #0004;display:none;z-index:3;min-width:150px;overflow:hidden}.menu.show{display:block}
-.menu button{display:flex;gap:8px;align-items:center;width:100%;padding:12px 14px;background:none;border:0;text-align:start;cursor:pointer}.menu .i{width:18px;height:18px}.menu .dg{color:var(--rd)}
-.mw{position:relative}.mw>img{width:100%;display:block;max-height:560px;object-fit:cover}
-.heart{position:absolute;inset:0;display:grid;place-items:center;opacity:0;pointer-events:none;color:#fff;filter:drop-shadow(0 4px 20px #0007)}.heart .i{width:90px;height:90px}
+body{font-family:Vazirmatn,Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;padding:calc(14px + env(safe-area-inset-top)) 18px 12px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);font-weight:800;font-size:20px}
+header span{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;color:transparent}
+main{max-width:520px;margin:auto;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;margin:0 0 16px;overflow:hidden}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:700;font-size:14px;cursor:pointer}
+.ph small,.mu{color:var(--mu);font-weight:400;font-size:12px}
+.av{border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;color:#fff;font-weight:800;overflow:hidden;flex:none}
+.av img{width:100%;height:100%;object-fit:cover;max-height:none}
+.mw{position:relative}.card img{width:100%;display:block;max-height:480px;object-fit:cover}
+.heart{position:absolute;inset:0;display:grid;place-items:center;font-size:90px;opacity:0;pointer-events:none;color:#fff;text-shadow:0 4px 24px #0006}
 .heart.pop{animation:pop .7s}@keyframes pop{30%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1)}}
-.txt{padding:44px 24px;font-size:22px;font-weight:800;line-height:1.7;color:#fff;text-align:center;min-height:260px;display:grid;place-items:center;word-break:break-word}
-.act{display:flex;padding:4px 6px}.act .i{width:26px;height:26px}.act .sv{margin-inline-start:auto}.act .liked{color:var(--rd)}
-.lk,.cap,.tm{padding:2px 14px}.cap{line-height:1.8}.hash{color:var(--bl);cursor:pointer}.txt .hash{color:#fff;text-decoration:underline}
-.g1{background:linear-gradient(135deg,#7c5cff,#ff5c9d)}.g2{background:linear-gradient(135deg,#00c6ff,#0072ff)}.g3{background:linear-gradient(135deg,#f7971e,#ff3d6e)}.g4{background:linear-gradient(135deg,#11998e,#38ef7d)}.g5{background:#14141f}
-.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.gr>div{position:relative;overflow:hidden;display:grid;place-items:center;padding:8px;color:#fff;font-size:11px;font-weight:800;text-align:center;cursor:pointer;background:var(--sf)}
-.gr:not(.ex)>div{aspect-ratio:3/4}.gr>div>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.gr.ex{grid-auto-flow:dense;grid-auto-rows:calc((min(100vw,520px) - 4px)/3)}.gr.ex>div:nth-child(10n+2){grid-column:span 2;grid-row:span 2}
-.more{display:block;margin:14px auto}
-.sh{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end}.sh .bg{position:absolute;inset:0;background:#0008}
-.pn{position:relative;background:var(--bg);border-radius:20px 20px 0 0;padding:10px 0 calc(16px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;max-width:520px;width:100%;margin:auto auto 0;animation:up .25s}.pn.full{height:92vh}@keyframes up{from{transform:translateY(60px);opacity:0}}
-.hd{display:block;width:40px;height:4px;border-radius:4px;background:var(--bd);margin:0 auto 8px}
-.vh,.uh{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;font-weight:800}.uh{border-bottom:1px solid var(--bd)}
-.cl{padding:8px 14px}.cm{display:flex;gap:10px;padding:8px 0;line-height:1.7;align-items:flex-start}.cm>div{flex:1}.cm .ic{padding:2px}.cm .i{width:14px;height:14px}
-.cf{display:flex;gap:6px;align-items:center;padding:6px 12px;border-top:1px solid var(--bd)}.cf input{flex:1;border:0;outline:0;background:var(--sf);border-radius:20px;padding:10px 14px}
-.msg{text-align:center;color:var(--mu);padding:40px 14px;line-height:2}
-.row{display:flex;gap:12px;align-items:center;padding:10px 14px;cursor:pointer}
-.prof header.top{display:none}.ptop{position:sticky;top:0;z-index:7;background:var(--bg);display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:800;padding:calc(8px + env(safe-area-inset-top)) 8px 8px 14px;border-bottom:1px solid var(--bd)}.ptop span{display:flex;align-items:center;gap:4px}.ptop .i{width:26px;height:26px}
-.dash{display:flex;gap:12px;align-items:center;background:var(--sf);border-radius:12px;padding:10px 12px;margin-top:12px}.dash b{font-size:13px}
-.pr{display:flex;align-items:center;gap:20px;margin-top:14px}.ring{padding:3px;border-radius:50%;background:var(--g)}.ring .av{border:3px solid var(--bg)}
-.pst{flex:1;display:flex;justify-content:space-around;text-align:center;font-size:12px}.pst b{display:block;font-size:18px}.pst div{cursor:pointer}
-.nm{margin:12px 0 4px;font-weight:800}.bio{line-height:1.8;white-space:pre-line}
-.pb{display:flex;gap:8px;margin:14px 0}.pb .btn{flex:1;padding:8px;font-size:13px}
-.pt{display:flex;border-top:1px solid var(--bd)}.pt button{flex:1;padding:12px;background:none;border:0;border-top:2px solid transparent;color:var(--mu);cursor:pointer;margin-top:-1px}.pt button.on{color:var(--tx);border-color:var(--tx)}
-.pvi{position:relative}.pvi>img{width:100%;max-height:420px;object-fit:cover;display:block}.pvi .x{position:absolute;top:10px;left:10px;background:#000a;color:#fff;border:0;border-radius:50%;width:34px;height:34px;display:grid;place-items:center}
-.pick{display:flex;gap:8px;justify-content:center;align-items:center;padding:14px;color:var(--bl);font-weight:700;cursor:pointer;border-bottom:1px solid var(--bd)}
-.styles{display:flex;gap:12px;padding:14px 0}.styles span{width:36px;height:36px;border-radius:50%;border:3px solid transparent;cursor:pointer}.styles .on{border-color:var(--tx)}
-.cnt{text-align:left;padding:4px 14px}
-.rw{display:flex;justify-content:space-between;align-items:center;padding:14px;border-bottom:1px solid var(--bd)}
-.tg{position:relative;width:46px;height:28px;flex:none}.tg input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;z-index:1;cursor:pointer}.tg i{position:absolute;inset:0;border-radius:20px;background:var(--bd);transition:.2s}.tg i::after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}.tg input:checked+i{background:var(--bl)}.tg input:checked+i::after{right:21px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin:14px 0}.stats div{background:var(--sf);border-radius:14px;padding:12px 2px;font-size:11px;color:var(--mu)}.stats b{display:block;font-size:18px;color:var(--tx)}
-.card{border:1px solid var(--bd);border-radius:16px;overflow:hidden;margin-bottom:14px}
-.bars{display:flex;gap:8px;height:150px;margin:24px 0 30px}.bars>div{flex:1;display:flex;align-items:flex-end;gap:2px;position:relative}.bars i{flex:1;border-radius:6px 6px 0 0;background:var(--bl);min-height:3px}.bars i.b2{background:var(--rd)}
+.txt{padding:44px 24px;font-size:22px;font-weight:800;line-height:1.7;color:#fff;text-align:center;min-height:200px;display:grid;place-items:center;word-break:break-word}
+.cap{padding:2px 14px 10px;font-size:14px;line-height:1.8}
+.meta{display:flex;gap:14px;padding:10px 14px;color:var(--mu);font-size:13px;align-items:center}
+.meta button{background:none;border:0;color:inherit;font:inherit;cursor:pointer}.meta .liked{color:var(--ac2)}
+.g1{background:linear-gradient(135deg,#7c5cff,#ff5c9d)}.g2{background:linear-gradient(135deg,#00c6ff,#0072ff)}
+.g3{background:linear-gradient(135deg,#f7971e,#ff3d6e)}.g4{background:linear-gradient(135deg,#11998e,#38ef7d)}.g5{background:#14141f}
+nav{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(92vw,420px);display:flex;justify-content:space-around;padding:8px;border-radius:30px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(20px);border:1px solid var(--bd);box-shadow:0 12px 40px rgba(60,40,140,.22);z-index:9}
+nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;border-radius:22px;transition:.25s;cursor:pointer}
+nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 6px 18px rgba(124,92,255,.45)}
+input,textarea{width:100%;padding:14px;border-radius:16px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;margin-bottom:10px}
+.btn{width:100%;padding:14px;border:0;border-radius:16px;color:#fff;font:inherit;font-weight:800;background:linear-gradient(135deg,var(--ac),var(--ac2));cursor:pointer}
+.btn.ghost{background:var(--card);color:var(--tx);border:1px solid var(--bd);margin-top:10px}.btn:disabled{opacity:.6}
+.chips{display:flex;gap:8px;margin-bottom:14px}.chips button{flex:1;padding:10px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--mu);font:inherit;font-weight:700}
+.chips .on{background:var(--tx);color:var(--bg)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin:16px 0}
+.stats div{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 4px;font-size:11px;color:var(--mu)}
+.stats b{display:block;font-size:18px;color:var(--tx)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.grid>div{aspect-ratio:1;border-radius:10px;overflow:hidden;position:relative;font-size:10px;color:#fff;display:flex;align-items:flex-end;padding:4px;cursor:pointer}
+.grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.grid i{position:relative;font-style:normal;text-shadow:0 1px 4px #0008}
+.styles{display:flex;gap:10px;margin-bottom:12px}.styles span{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer}.styles .on{border-color:var(--tx)}
+.up{display:grid;place-items:center;height:160px;border:2px dashed var(--bd);border-radius:20px;color:var(--mu);margin-bottom:12px;overflow:hidden;cursor:pointer;background:var(--card)}
+.up img{width:100%;height:100%;object-fit:cover}
+.bars{display:flex;gap:8px;height:150px;margin:24px 0 30px}
+.bars>div{flex:1;display:flex;align-items:flex-end;gap:2px;position:relative}
+.bars i{flex:1;border-radius:6px 6px 0 0;background:var(--ac);min-height:3px}.bars i.b2{background:var(--ac2)}
 .bars em{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:10px;color:var(--mu);font-style:normal}
+.row{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--bd)}.row:last-child{border:0}
 .th{width:44px;height:44px;border-radius:10px;overflow:hidden;position:relative;flex:none}.th img{width:100%;height:100%;object-fit:cover}
-.sk{height:300px;margin:12px;border-radius:16px;background:linear-gradient(90deg,var(--sf) 25%,var(--bd) 50%,var(--sf) 75%);background-size:200%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200%}}
-.toast{position:fixed;top:calc(64px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:20px;font-size:13px;z-index:30}
-h3{margin:16px 14px 8px;font-size:15px}
-</style></head>
-<body><header class="top"><span class="logo">مینی‌گرام</span><div class="sb"><input id="q" placeholder="جستجوی کاربر یا #هشتگ"></div></header>
-<main id="v"></main><nav id="nav"></nav>
+.msg{text-align:center;color:var(--mu);padding:40px 10px;line-height:2}
+.sk{height:300px;border-radius:22px;margin-bottom:16px;background:linear-gradient(90deg,var(--card) 25%,var(--bd) 50%,var(--card) 75%);background-size:200%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200%}}
+.toast{position:fixed;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:20px;font-size:13px;z-index:30}
+.sh{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end}.sh .bg{position:absolute;inset:0;background:#0007}
+.pn{position:relative;background:var(--bg);border-radius:26px 26px 0 0;padding:12px 16px calc(20px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto;max-width:520px;width:100%;margin:auto auto 0;animation:up .25s}@keyframes up{from{transform:translateY(60px);opacity:0}}
+.hd{display:block;width:44px;height:5px;border-radius:5px;background:var(--bd);margin:0 auto 12px}
+.cm{display:flex;gap:10px;padding:8px 0;font-size:14px;line-height:1.7}.cf{display:flex;gap:8px;margin-top:10px}.cf input{margin:0}
+h3{margin:18px 0 8px;font-size:15px}
+</style>
+</head>
+<body>
+<header><span>مینی‌گرام</span></header>
+<main id="v"></main>
+<nav id="nav"></nav>
 <script>
-window.CFG={url:"https://dlnlvzjrzzlhzycrdecl.supabase.co",key:"sb_publishable_gpjZ4Js3gwvXnTm_9Y1HBQ_oJsjUqcC"};
-
-// ===== core: client, helpers, icons, session, nav registry =====
-const sb=supabase.createClient(CFG.url,CFG.key);
-const $=s=>document.querySelector(s);
+// ====== تنظیمات Supabase ======
+const SUPABASE_URL = "https://dlnlvzjrzzlhzycrdecl.supabase.co";
+const SUPABASE_KEY = "sb_publishable_gpjZ4Js3gwvXnTm_9Y1HBQ_oJsjUqcC";
+// ===============================
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = s => document.querySelector(s);
+const ic = {explore:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',add:'<rect x="3" y="3" width="18" height="18" rx="6"/><path d="M12 8v8M8 12h8"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'};
+const tabs=[['explore','اکسپلور'],['add','ثبت'],['stats','تحلیلگر'],['me','حساب']];
+let tab='explore',user=null,profile=null,mode='all',page=0,selStyle='g1',file=null,af=null;
+const liked=new Set(),viewed=new Set(),cache={},SK='<div class="sk"></div><div class="sk"></div>';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fa=n=>Number(n||0).toLocaleString('fa-IR');
-const ago=t=>{const s=(Date.now()-new Date(t))/1000;return s<60?'چند ثانیه':s<3600?fa(~~(s/60))+' دقیقه':s<86400?fa(~~(s/3600))+' ساعت':fa(~~(s/86400))+' روز'};
+const ago=t=>{const s=(Date.now()-new Date(t))/1000;return s<60?'الان':s<3600?fa(~~(s/60))+' دقیقه':s<86400?fa(~~(s/3600))+' ساعت':fa(~~(s/86400))+' روز'};
 const toast=t=>{const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2400)};
-const SK='<div class="sk"></div><div class="sk"></div>';
-const PATH={explore:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',add:'<rect x="3" y="3" width="18" height="18" rx="6"/><path d="M12 8v8M8 12h8"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
-heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',comment:'<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z"/>',send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',bookmark:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
-more:'<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',close:'<path d="M18 6 6 18M6 6l12 12"/>',trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',flag:'<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>',back:'<path d="M5 12h14M13 6l6 6-6 6"/>',
-menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>'};
-const I=(n,o={})=>`<svg class="i" viewBox="0 0 24 24" fill="${o.f?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${PATH[n]}</svg>`;
 const av=(p,s=36)=>`<div class="av" style="width:${s}px;height:${s}px;font-size:${s/2.3}px">${p?.avatar_url?`<img src="${esc(p.avatar_url)}">`:esc((p?.username||'?')[0]).toUpperCase()}</div>`;
+const comp=(f,max=1280)=>new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(b=>r(b||f),'image/jpeg',.82)};i.onerror=()=>r(f);i.src=URL.createObjectURL(f)});
+const upload=async(blob,name)=>{const p=`${user.id}/${name}_${Date.now()}.jpg`,u=await sb.storage.from('posts').upload(p,blob,{contentType:'image/jpeg'});if(u.error)throw u.error;return sb.storage.from('posts').getPublicUrl(p).data.publicUrl};
 
-// ماژول‌ها: برای افزودن امکان جدید → App.reg('id',renderFn) و یک آیتم به App.nav
-const App={user:null,profile:null,home:false,modules:{},reg(id,fn){this.modules[id]=fn},
- nav:[{id:'explore',label:'اکسپلور',icon:'explore'},{id:'add',label:'ثبت',icon:'add'},{id:'stats',label:'تحلیلگر',icon:'stats'},{id:'me',label:'حساب',icon:'user'}]};
-function buildNav(a){$('#nav').innerHTML=App.nav.map(n=>`<a href="${n.href||(App.home?'':'index.html')+'#'+n.id}" class="${n.id==a?'on':''}">${I(n.icon)}<span>${n.label}</span></a>`).join('')}
-
-async function startSession(){
-  let {data}=await sb.auth.getSession(),s=data.session;
-  if(!s){const r=await sb.auth.signInAnonymously();if(r.error)return r.error.message;s=r.data.session}
-  App.user=s.user;let r=await sb.from('profiles').select('*').eq('id',s.user.id).maybeSingle();
-  if(!r.data){await sb.from('profiles').insert({id:s.user.id,username:'user'+Math.floor(Math.random()*90000+10000)});r=await sb.from('profiles').select('*').eq('id',s.user.id).maybeSingle()}
-  App.profile=r.data;return null}
-
-function sheet(h,full){closeSheet();const d=document.createElement('div');d.className='sh';d.id='sh';d.innerHTML=`<div class="bg" onclick="closeSheet()"></div><div class="pn ${full?'full':''}"><i class="hd"></i>${h}</div>`;document.body.append(d)}
+function nav(){$('#nav').innerHTML=tabs.map(([k,l])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')"><svg viewBox="0 0 24 24">${ic[k]}</svg>${l}</button>`).join('')}
+function go(t){tab=t;closeSheet();nav();({explore,add,stats,me})[t]()}
+function sheet(h){closeSheet();const d=document.createElement('div');d.className='sh';d.id='sh';d.innerHTML=`<div class="bg" onclick="closeSheet()"></div><div class="pn"><i class="hd"></i>${h}</div>`;document.body.append(d)}
 const closeSheet=()=>$('#sh')?.remove();
 
-const comp=(f,max=1280)=>new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(b=>r(b||f),'image/jpeg',.82)};i.onerror=()=>r(f);i.src=URL.createObjectURL(f)});
-const upload=async(blob,name)=>{const p=`${App.user.id}/${name}_${Date.now()}.jpg`,u=await sb.storage.from('posts').upload(p,blob,{contentType:'image/jpeg'});if(u.error)throw u.error;return sb.storage.from('posts').getPublicUrl(p).data.publicUrl};
+// ---------- پست‌ها ----------
+const PQ='*, profiles(username,avatar_url), comments(count)';
+function postHTML(p){cache[p.id]=p;const L=liked.has(p.id),own=p.user_id===user?.id;
+return `<div class="card" id="p${p.id}"><div class="ph" onclick="openUser('${p.user_id}')">${av(p.profiles)}<span style="flex:1">${esc(p.profiles?.username)}</span><small>${ago(p.created_at)}</small></div>
+<div class="mw" ondblclick="dbl(${p.id})">${p.image_url?`<img src="${esc(p.image_url)}" loading="lazy">`:`<div class="txt ${esc(p.style)}">${esc(p.caption)}</div>`}<b class="heart" id="h${p.id}">❤</b></div>
+<div class="meta"><button id="l${p.id}" class="${L?'liked':''}" onclick="like(${p.id})"><s style="text-decoration:none">${L?'❤️':'🤍'}</s> <u style="text-decoration:none" data-n="${p.likes}">${fa(p.likes)}</u></button><button onclick="comments(${p.id})">💬 ${fa(p.comments?.[0]?.count)}</button><button onclick="share(${p.id})">↗</button><span style="margin-inline-start:auto">👁 ${fa(p.views)}</span>${own?`<button onclick="del(${p.id})">🗑</button>`:''}</div>
+${p.image_url&&p.caption?`<div class="cap">${esc(p.caption)}</div>`:''}</div>`}
+async function prep(list){if(user&&list.length){const r=await sb.from('likes').select('post_id').eq('user_id',user.id).in('post_id',list.map(p=>p.id));(r.data||[]).forEach(x=>liked.add(x.post_id))}
+list.forEach(p=>{if(!viewed.has(p.id)&&p.user_id!==user?.id){viewed.add(p.id);sb.from('post_views').insert({post_id:p.id}).then(()=>{})}})}
 
-const PQ='*, profiles(username,avatar_url), comments(count)',cache={},liked=new Set(),saved=new Set(),viewed=new Set();
-async function prep(list){list.forEach(p=>cache[p.id]=p);if(!list.length)return;const ids=list.map(p=>p.id),uid=App.user.id,
-  [a,b]=await Promise.all([sb.from('likes').select('post_id').eq('user_id',uid).in('post_id',ids),sb.from('saves').select('post_id').eq('user_id',uid).in('post_id',ids)]);
-  (a.data||[]).forEach(x=>liked.add(x.post_id));(b.data||[]).forEach(x=>saved.add(x.post_id))}
+async function explore(){
+  $('#v').innerHTML=`<input placeholder="🔍 جستجوی کاربر (Enter)" onkeydown="if(event.key=='Enter')search(this.value)"><div class="chips"><button class="${mode=='all'?'on':''}" onclick="mode='all';explore()">همه</button><button class="${mode=='fol'?'on':''}" onclick="mode='fol';explore()">دنبال‌شده‌ها</button></div><div id="feed"></div><button class="btn ghost" id="more" onclick="load()" hidden>نمایش بیشتر</button>`;
+  page=0;load()}
+async function load(){
+  const f=$('#feed');if(!page)f.innerHTML=SK;
+  let q=sb.from('posts').select(PQ).order('created_at',{ascending:false}).range(page*8,page*8+7);
+  if(mode=='fol'){if(!user){f.innerHTML='<div class="msg">برای این بخش وارد شو</div>';return}
+    const r=await sb.from('follows').select('following_id').eq('follower_id',user.id),ids=(r.data||[]).map(x=>x.following_id);
+    if(!ids.length){f.innerHTML='<div class="msg">هنوز کسی را دنبال نکرده‌ای.<br>از جستجو کاربران را پیدا کن</div>';return}q=q.in('user_id',ids)}
+  const {data,error}=await q;
+  if(error){f.innerHTML=`<div class="msg">خطا: ${esc(error.message)}<br>کلید و فایل setup.sql را بررسی کن</div>`;return}
+  await prep(data);if(!page)f.innerHTML=data.length?'':'<div class="msg">هنوز پستی نیست ✨</div>';
+  f.insertAdjacentHTML('beforeend',data.map(postHTML).join(''));page++;$('#more').hidden=data.length<8}
+async function search(t){t=t.trim();if(!t)return explore();
+  const {data}=await sb.from('profiles').select('*').ilike('username','%'+t+'%').limit(20);$('#more').hidden=true;
+  $('#feed').innerHTML=data?.length?data.map(u=>`<div class="card ph" onclick="openUser('${u.id}')">${av(u,44)}<div><b>${esc(u.username)}</b><div class="mu">${esc(u.bio||'')}</div></div></div>`).join(''):'<div class="msg">کاربری پیدا نشد</div>'}
 
-// ===== post: کارت پست، لایک، کامنت، ذخیره، حذف، گزارش =====
-const fmt=t=>esc(t).replace(/#([\p{L}\d_]+)/gu,'<a class="hash" onclick="srch(this.textContent)">#$1</a>');
-const tile=p=>`<div class="${p.image_url?'':esc(p.style)}" onclick="openPost(${p.id})">${p.image_url?`<img src="${esc(p.image_url)}" loading="lazy">`:`<span>${esc((p.caption||'').slice(0,50))}</span>`}</div>`;
-const userRow=u=>`<div class="row" onclick="location.hash='u${u.id}'">${av(u,44)}<div><b>${esc(u.username)}</b><div class="mu">${esc(u.full_name||'')}</div></div></div>`;
-function postHTML(p){const L=liked.has(p.id),S=saved.has(p.id),own=p.user_id==App.user.id,u=p.profiles||{};
-return `<article class="post" id="p${p.id}"><div class="ph"><div class="who" onclick="location.hash='u${p.user_id}'">${av(u,34)}<div><b>${esc(u.username)}</b>${p.location?`<small>${esc(p.location)}</small>`:''}</div></div>
-<div class="mn"><button class="ic" onclick="$('#m${p.id}').classList.toggle('show')">${I('more')}</button><div class="menu" id="m${p.id}">${own?`<button class="dg" onclick="delPost(${p.id})">${I('trash')} حذف پست</button>`:`<button class="dg" onclick="report(${p.id})">${I('flag')} گزارش پست</button>`}<button onclick="share(${p.id})">${I('send')} اشتراک‌گذاری</button></div></div></div>
-<div class="mw" ondblclick="dbl(${p.id})">${p.image_url?`<img src="${esc(p.image_url)}">`:`<div class="txt ${esc(p.style)}">${fmt(p.caption)}</div>`}<b class="heart" id="h${p.id}">${I('heart',{f:1})}</b></div>
-<div class="act"><button id="l${p.id}" class="ic ${L?'liked':''}" onclick="like(${p.id})">${I('heart',{f:L})}</button><button class="ic" onclick="$('#ci')?.focus()">${I('comment')}</button><button class="ic" onclick="share(${p.id})">${I('send')}</button><button id="s${p.id}" class="ic sv" onclick="save(${p.id})">${I('bookmark',{f:S})}</button></div>
-<div class="lk">${p.hide_likes&&!own?'پسندیده‌شده توسط دیگران':`<b id="lc${p.id}" data-n="${p.likes}">${fa(p.likes)}</b> پسند`}</div>
-${p.image_url&&p.caption?`<div class="cap"><b>${esc(u.username)}</b> ${fmt(p.caption)}</div>`:''}<div class="mu tm">${ago(p.created_at)} پیش</div></article>`}
-
-async function openPost(id){const p=cache[id];
-  sheet(`<div class="vh"><button class="ic" onclick="closeSheet()">${I('close')}</button><b>پست</b><span style="width:34px"></span></div>${postHTML(p)}<div id="cb"></div>`,1);
-  if(p.user_id!=App.user.id&&!viewed.has(id)){viewed.add(id);sb.from('post_views').insert({post_id:id}).then(()=>{})}
-  cbox(p)}
-async function cbox(p){const {data}=await sb.from('comments').select('*, profiles(username,avatar_url)').eq('post_id',p.id).order('created_at');
-  $('#cb').innerHTML=`<div class="cl">${data?.length?data.map(c=>`<div class="cm">${av(c.profiles,30)}<div><b>${esc(c.profiles?.username)}</b> ${esc(c.body)}<div class="mu">${ago(c.created_at)}</div></div>${c.user_id==App.user.id?`<button class="ic" onclick="delC(${c.id},${p.id})">${I('close')}</button>`:''}</div>`).join(''):'<div class="msg" style="padding:18px">هنوز نظری نیست</div>'}</div>
-  ${p.comments_off?'<div class="msg" style="padding:12px">نظرات این پست بسته است</div>':`<div class="cf">${av(App.profile,30)}<input id="ci" placeholder="نظر بنویس…" onkeydown="if(event.key=='Enter')sendC(${p.id})"><button class="pub" onclick="sendC(${p.id})">ارسال</button></div>`}`}
-async function sendC(id){const b=$('#ci').value.trim();if(!b)return;const {error}=await sb.from('comments').insert({post_id:id,body:b});if(error)return toast(error.message);cbox(cache[id])}
-async function delC(c,id){await sb.from('comments').delete().eq('id',c);cbox(cache[id])}
-
-async function like(id){const b=$('#l'+id),c=$('#lc'+id),was=liked.has(id);was?liked.delete(id):liked.add(id);
-  b.innerHTML=I('heart',{f:!was});b.classList.toggle('liked',!was);if(c){const n=+c.dataset.n+(was?-1:1);c.dataset.n=n;c.textContent=fa(n)}
-  const r=was?await sb.from('likes').delete().eq('post_id',id).eq('user_id',App.user.id):await sb.from('likes').insert({post_id:id});if(r.error)toast(r.error.message)}
+async function like(id){if(!user)return toast('اول وارد شو');
+  const b=$('#l'+id),u=b.querySelector('u'),was=liked.has(id),n=+u.dataset.n+(was?-1:1);
+  was?liked.delete(id):liked.add(id);u.dataset.n=n;u.textContent=fa(n);b.querySelector('s').textContent=was?'🤍':'❤️';b.classList.toggle('liked',!was);
+  const r=was?await sb.from('likes').delete().eq('post_id',id).eq('user_id',user.id):await sb.from('likes').insert({post_id:id});if(r.error)toast(r.error.message)}
 function dbl(id){const h=$('#h'+id);h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');if(!liked.has(id))like(id)}
-async function save(id){const was=saved.has(id);was?saved.delete(id):saved.add(id);$('#s'+id).innerHTML=I('bookmark',{f:!was});
-  const r=was?await sb.from('saves').delete().eq('post_id',id).eq('user_id',App.user.id):await sb.from('saves').insert({post_id:id});toast(r.error?r.error.message:was?'از ذخیره‌ها حذف شد':'ذخیره شد')}
-async function share(id){const url=location.href.split('#')[0];try{navigator.share?await navigator.share({title:'مینی‌گرام',text:cache[id]?.caption||'',url}):(await navigator.clipboard.writeText(url),toast('لینک کپی شد'))}catch(e){}}
-async function delPost(id){if(!confirm('این پست برای همیشه حذف شود؟'))return;const {error}=await sb.from('posts').delete().eq('id',id);if(error)return toast(error.message);closeSheet();toast('پست حذف شد');route()}
-async function report(id){const reason=prompt('دلیل گزارش را بنویس:');if(!reason)return;const {error}=await sb.from('reports').insert({post_id:id,reason});toast(error?error.message:'گزارش ثبت شد، ممنون');$('#m'+id)?.classList.remove('show')}
+async function del(id){if(!confirm('این پست حذف شود؟'))return;const {error}=await sb.from('posts').delete().eq('id',id);if(error)return toast(error.message);$('#p'+id)?.remove();closeSheet();toast('حذف شد')}
+async function share(id){const url=location.href.split('#')[0],p=cache[id];try{navigator.share?await navigator.share({title:'مینی‌گرام',text:p?.caption||'',url}):(await navigator.clipboard.writeText(url),toast('لینک کپی شد'))}catch(e){}}
 
-// ===== explore + search =====
-let exPage=0;
-App.reg('explore',()=>{exPage=0;$('#v').innerHTML='<div class="gr ex" id="ex"></div><button class="btn g more" id="more" hidden onclick="exLoad()">نمایش بیشتر</button>';exLoad()});
-async function exLoad(){const f=$('#ex');if(!exPage)f.innerHTML=SK;
-  const {data,error}=await sb.from('posts').select(PQ).order('created_at',{ascending:false}).range(exPage*24,exPage*24+23);
-  if(error){f.innerHTML=`<div class="msg" style="grid-column:1/-1">خطا: ${esc(error.message)}<br>فایل v3.sql را اجرا کن</div>`;return}
-  await prep(data);if(!exPage)f.innerHTML=data.length?'':'<div class="msg" style="grid-column:1/-1">هنوز پستی نیست؛ اولین پست را بگذار ✨</div>';
-  f.insertAdjacentHTML('beforeend',data.map(tile).join(''));exPage++;$('#more').hidden=data.length<24}
-function srch(q){$('#q').value=q;doSearch(q)}
-async function doSearch(q){q=q.trim();if(!q)return route();closeSheet();const tag=q[0]=='#',t=q.replace(/^#/,'');
-  const [u,p]=await Promise.all([tag?{data:[]}:sb.from('profiles').select('*').ilike('username','%'+t+'%').limit(15),sb.from('posts').select(PQ).ilike('caption','%'+q+'%').limit(30)]);
-  const P=p.data||[],U=u.data||[];await prep(P);
-  $('#v').innerHTML=(U.length?`<h3>کاربران</h3>`+U.map(userRow).join(''):'')+(P.length?`<h3>پست‌ها</h3><div class="gr ex">${P.map(tile).join('')}</div>`:'')+(U.length||P.length?'':'<div class="msg">نتیجه‌ای پیدا نشد</div>')}
+async function comments(id){
+  sheet('<div id="cl">…</div>'+(user?`<div class="cf"><input id="ci" placeholder="نظر بنویس…"><button class="btn" style="width:auto;padding:0 18px" onclick="sendC(${id})">ارسال</button></div>`:'<div class="msg">برای نظر دادن وارد شو</div>'));loadC(id)}
+async function loadC(id){const {data}=await sb.from('comments').select('*, profiles(username,avatar_url)').eq('post_id',id).order('created_at');
+  $('#cl').innerHTML=data?.length?data.map(c=>`<div class="cm">${av(c.profiles,30)}<div><b>${esc(c.profiles?.username)}</b> ${esc(c.body)}</div></div>`).join(''):'<div class="msg">اولین نظر را تو بنویس</div>'}
+async function sendC(id){const b=$('#ci').value.trim();if(!b)return;const {error}=await sb.from('comments').insert({post_id:id,body:b});if(error)return toast(error.message);$('#ci').value='';loadC(id)}
 
-// ===== upload: صفحه ثبت پست =====
-let up={};
-App.reg('add',()=>{up={f:null,u:null,st:'g1',co:false,hl:false};
-$('#v').innerHTML=`<div class="uh"><button class="ic" onclick="location.hash='explore'">${I('close')}</button><b>پست جدید</b><button class="pub" id="pub" onclick="publish()">اشتراک</button></div>
-<div id="pv"></div><div class="pad" id="sp"></div>
-<textarea class="in" id="cap" rows="4" maxlength="500" placeholder="متن پست… (می‌توانی از #هشتگ استفاده کنی)" oninput="upPrev()"></textarea><div class="mu cnt" id="cnt"></div>
-<input class="in" id="loc" maxlength="60" placeholder="افزودن مکان">
-<div class="rw"><span>خاموش کردن نظرات</span><label class="tg"><input type="checkbox" onchange="up.co=this.checked"><i></i></label></div>
-<div class="rw"><span>مخفی کردن تعداد پسند</span><label class="tg"><input type="checkbox" onchange="up.hl=this.checked"><i></i></label></div>
-<div class="pad"><button class="btn g w" style="margin-top:14px" onclick="upReset()">پاک کردن همه</button></div><input type="file" accept="image/*" id="f" hidden>`;
-$('#f').onchange=e=>{up.f=e.target.files[0]||null;up.u=up.f?URL.createObjectURL(up.f):null;upPrev()};upPrev()});
-function upPrev(){const c=$('#cap').value;$('#cnt').textContent=fa(c.length)+'/۵۰۰';
-  $('#pv').innerHTML=up.f?`<div class="pvi"><img src="${up.u}"><button class="x" onclick="up.f=up.u=null;$('#f').value='';upPrev()">${I('close')}</button></div>`:`<div class="txt ${up.st}" style="min-height:240px">${esc(c)||'متن شما اینجا…'}</div><label class="pick" for="f">${I('add')} انتخاب عکس از گوشی</label>`;
-  $('#sp').innerHTML=up.f?'':`<div class="styles">${['g1','g2','g3','g4','g5'].map(s=>`<span class="${s} ${s==up.st?'on':''}" onclick="up.st='${s}';upPrev()"></span>`).join('')}</div>`}
-function upReset(){if(confirm('همه‌چیز پاک شود؟'))App.modules.add()}
-async function publish(){const caption=$('#cap').value.trim();if(!up.f&&!caption)return toast('عکس یا متن بنویس');
-  const b=$('#pub');b.disabled=true;b.textContent='…';
-  try{const image_url=up.f?await upload(await comp(up.f),'post'):null;
-    const {error}=await sb.from('posts').insert({caption,image_url,style:up.st,location:$('#loc').value.trim()||null,comments_off:up.co,hide_likes:up.hl});if(error)throw error;
-    toast('منتشر شد ✨');location.hash='me'}catch(e){b.disabled=false;b.textContent='اشتراک';toast(e.message)}}
+// ---------- ورود ----------
+function authForm(){$('#v').innerHTML=`<div class="msg" style="padding-bottom:10px">برای ادامه وارد شو یا ثبت‌نام کن</div><input id="em" type="email" placeholder="ایمیل" dir="ltr"><input id="pw" type="password" placeholder="رمز عبور (حداقل ۶ کاراکتر)" dir="ltr"><button class="btn" onclick="auth('in')">ورود</button><button class="btn ghost" onclick="auth('up')">ساخت حساب جدید</button>`}
+async function auth(m){const email=$('#em').value,password=$('#pw').value;
+  const r=m==='in'?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password});
+  if(r.error)return toast(r.error.message);if(!r.data.session)return toast('ایمیل تأیید برایت ارسال شد');await init();go(tab)}
+async function init(){const {data}=await sb.auth.getSession();user=data.session?.user||null;profile=null;
+  if(user){profile=(await sb.from('profiles').select('*').eq('id',user.id).single()).data}}
 
-// ===== profile: حساب، فالوور/فالوینگ، ویرایش =====
-let PR={},af=null;
-App.reg('me',()=>openUser(App.user.id));
-async function openUser(uid){closeSheet();$('#v').innerHTML=SK;const own=uid==App.user.id;
-  const [pr,ps,f1,f2,fl]=await Promise.all([sb.from('profiles').select('*').eq('id',uid).maybeSingle(),
+// ---------- ثبت ----------
+function add(){if(!user)return authForm();file=null;
+  $('#v').innerHTML=`<label class="up"><span id="pv">📷 انتخاب عکس از گوشی (اختیاری)</span><input type="file" accept="image/*" id="f" hidden></label>
+  <div id="tp" class="txt g1" style="border-radius:20px;margin-bottom:12px;min-height:130px">متن شما اینجا…</div>
+  <textarea id="cap" rows="4" maxlength="500" placeholder="متن پست… (بدون عکس، به‌صورت کارت رنگی مدرن نمایش داده می‌شود)" oninput="$('#tp').textContent=this.value||'متن شما اینجا…'"></textarea>
+  <div class="styles">${['g1','g2','g3','g4','g5'].map(s=>`<span class="${s} ${s===selStyle?'on':''}" onclick="selStyle='${s}';$('#tp').className='txt ${s}';document.querySelectorAll('.styles span').forEach(x=>x.classList.toggle('on',x.classList.contains('${s}')))"></span>`).join('')}</div>
+  <button class="btn" id="pub" onclick="publish()">انتشار</button>`;
+  $('#f').onchange=e=>{file=e.target.files[0];if(file){$('#pv').innerHTML=`<img src="${URL.createObjectURL(file)}">`;$('#tp').style.display='none'}}}
+async function publish(){const caption=$('#cap').value.trim();if(!file&&!caption)return toast('عکس یا متن بنویس');
+  const b=$('#pub');b.disabled=true;b.textContent='در حال ارسال…';
+  try{const image_url=file?await upload(await comp(file),'post'):null;
+    const {error}=await sb.from('posts').insert({caption,image_url,style:selStyle});if(error)throw error;
+    file=null;toast('منتشر شد ✨');go('explore')}catch(e){b.disabled=false;b.textContent='انتشار';toast(e.message)}}
+
+// ---------- حساب / پروفایل ----------
+const me=()=>user?openUser(user.id):authForm();
+async function openUser(uid){closeSheet();tab=uid===user?.id?'me':tab;nav();$('#v').innerHTML=SK;
+  const [pr,ps,f1,f2,fl]=await Promise.all([sb.from('profiles').select('*').eq('id',uid).single(),
     sb.from('posts').select(PQ).eq('user_id',uid).order('created_at',{ascending:false}),
     sb.from('follows').select('*',{count:'exact',head:true}).eq('following_id',uid),
     sb.from('follows').select('*',{count:'exact',head:true}).eq('follower_id',uid),
-    own?{data:[]}:sb.from('follows').select('*').eq('follower_id',App.user.id).eq('following_id',uid)]);
-  const P=ps.data||[],u=pr.data||{},isF=!!fl.data?.length;await prep(P);PR={P};
-  const V=P.reduce((x,p)=>x+p.views,0);
-  $('#v').innerHTML=`<div class="ptop">${own?`<b>${esc(u.username)}</b><span><button class="ic" onclick="location.hash='add'">${I('add')}</button><button class="ic" onclick="menu()">${I('menu')}</button></span>`:`<span><button class="ic" onclick="history.back()">${I('back')}</button><b>${esc(u.username)}</b></span><span></span>`}</div>
-  <div class="pad"><div class="pr"><div class="ring">${av(u,84)}</div><div class="pst"><div><b>${fa(P.length)}</b>پست</div><div onclick="lst('${uid}','followers')"><b id="fc">${fa(f1.count)}</b>فالوور</div><div onclick="lst('${uid}','following')"><b>${fa(f2.count)}</b>فالوینگ</div></div></div>
-  <div class="nm">${esc(u.full_name||u.username)}</div><div class="bio">${esc(u.bio||'')}</div>
-  <div class="pb">${own?`<button class="btn g" onclick="editP()">ویرایش پروفایل</button><button class="btn g" onclick="shareP('${uid}')">اشتراک پروفایل</button>`
-  :`<button class="btn ${isF?'g':''}" data-f="${isF?1:0}" data-n="${f1.count||0}" onclick="follow('${uid}',this)">${isF?'دنبال می‌کنی ✓':'دنبال کردن'}</button><button class="btn g" onclick="shareP('${uid}')">اشتراک پروفایل</button>`}</div>
-  ${own?`<a class="dash" href="#stats" style="margin:0 0 12px">${I('stats')}<div><b>داشبورد حرفه‌ای</b><div class="mu">${fa(V)} بازدید کل · برای دیدن آمار بزن</div></div></a>`:''}</div>
-  <div class="pt"><button data-w="g" class="on" onclick="grid('g')">${I('grid')}</button>${own?`<button data-w="s" onclick="grid('s')">${I('bookmark')}</button>`:''}</div><div class="gr" id="gr"></div>`;scrollTo(0,0);grid('g')}
-async function grid(w){document.querySelectorAll('.pt button').forEach(b=>b.classList.toggle('on',b.dataset.w==w));let L=PR.P;
-  if(w=='s'){const r=await sb.from('saves').select('posts('+PQ+')').eq('user_id',App.user.id).order('created_at',{ascending:false});L=(r.data||[]).map(x=>x.posts).filter(Boolean);await prep(L)}
-  $('#gr').innerHTML=L.map(tile).join('')||`<div class="msg" style="grid-column:1/-1">${w=='s'?'چیزی ذخیره نکرده‌ای':'هنوز پستی نیست'}</div>`}
-async function lst(uid,k){const f=k=='followers',r=await sb.from('follows').select('u:profiles!'+(f?'follower_id':'following_id')+'(id,username,full_name,avatar_url)').eq(f?'following_id':'follower_id',uid);
-  sheet(`<h3>${f?'فالوورها':'فالوینگ‌ها'}</h3>`+((r.data||[]).map(x=>x.u).filter(Boolean).map(userRow).join('')||'<div class="msg">خالی است</div>'))}
-async function follow(uid,b){const was=b.dataset.f=='1';b.disabled=true;
-  const r=was?await sb.from('follows').delete().eq('follower_id',App.user.id).eq('following_id',uid):await sb.from('follows').insert({following_id:uid});
-  b.disabled=false;if(r.error)return toast(r.error.message);const n=+b.dataset.n+(was?-1:1);b.dataset.n=n;b.dataset.f=was?0:1;$('#fc').textContent=fa(n);b.textContent=was?'دنبال کردن':'دنبال می‌کنی ✓';b.classList.toggle('g',!was)}
-const menu=()=>sheet(`<h3>گزینه‌ها</h3><div class="row" onclick="editP()">${I('user')}<b>ویرایش پروفایل</b></div><a class="row" href="#stats">${I('stats')}<b>آمار و تحلیل</b></a><div class="row" onclick="closeSheet();grid('s')">${I('bookmark')}<b>ذخیره‌شده‌ها</b></div><div class="row" onclick="shareP('${App.user.id}')">${I('send')}<b>اشتراک پروفایل</b></div>`);
-async function shareP(uid){const url=location.href.split('#')[0]+'#u'+uid;try{navigator.share?await navigator.share({title:'مینی‌گرام',url}):(await navigator.clipboard.writeText(url),toast('لینک پروفایل کپی شد'))}catch(e){}}
-function editP(){const p=App.profile;sheet(`<h3>ویرایش پروفایل</h3><label class="row" style="justify-content:center"><span id="ap">${av(p,72)}</span><input type="file" accept="image/*" id="af" hidden></label><div class="mu" style="text-align:center;margin-bottom:8px">تغییر عکس</div>
-  <input class="in" id="fn" value="${esc(p.full_name)}" placeholder="نام"><input class="in" id="un" value="${esc(p.username)}" placeholder="نام کاربری" dir="ltr"><textarea class="in" id="bi" rows="3" maxlength="150" placeholder="بیو">${esc(p.bio)}</textarea><div class="pad"><button class="btn w" style="margin-top:14px" onclick="saveP()">ذخیره</button></div>`);
-  $('#af').onchange=e=>{af=e.target.files[0];if(af)$('#ap').innerHTML=`<img src="${URL.createObjectURL(af)}" style="width:72px;height:72px;border-radius:50%;object-fit:cover">`}}
-async function saveP(){try{let avatar_url=App.profile.avatar_url;if(af)avatar_url=await upload(await comp(af,400),'av');
-  const {error}=await sb.from('profiles').update({full_name:$('#fn').value.trim(),username:$('#un').value.trim(),bio:$('#bi').value.trim(),avatar_url}).eq('id',App.user.id);if(error)throw error;
-  af=null;App.profile=(await sb.from('profiles').select('*').eq('id',App.user.id).single()).data;toast('ذخیره شد ✓');openUser(App.user.id)}catch(e){toast(e.message)}}
+    user?sb.from('follows').select('*').eq('follower_id',user.id).eq('following_id',uid):{data:[]}]);
+  const P=ps.data||[],own=uid===user?.id,u=pr.data;await prep(P);P.forEach(p=>cache[p.id]=p);
+  const views=P.reduce((a,p)=>a+p.views,0),isF=!!fl.data?.length;
+  $('#v').innerHTML=`<div style="display:flex;align-items:center;gap:14px;margin-top:8px">${av(u,68)}<div style="flex:1"><b>${esc(u?.username)}</b><div class="mu">${esc(u?.bio||'')}</div></div></div>
+  <div class="stats"><div><b>${fa(P.length)}</b>پست</div><div><b id="fc">${fa(f1.count)}</b>فالوور</div><div><b>${fa(f2.count)}</b>فالوینگ</div><div><b>${fa(views)}</b>بازدید</div></div>
+  ${own?`<button class="btn" onclick="editP()">ویرایش پروفایل</button>`:`<button class="btn ${isF?'ghost':''}" style="margin:0" data-f="${isF?1:0}" data-n="${f1.count||0}" onclick="follow('${uid}',this)">${isF?'دنبال می‌کنی ✓':'دنبال کردن'}</button>`}
+  <div class="grid" style="margin-top:16px">${P.map(p=>`<div class="${p.image_url?'':esc(p.style)}" onclick="sheet(postHTML(cache[${p.id}]))">${p.image_url?`<img src="${esc(p.image_url)}">`:''}<i>👁 ${fa(p.views)}</i></div>`).join('')||'<div class="msg" style="grid-column:1/-1">هنوز پستی نیست</div>'}</div>
+  ${own?`<button class="btn ghost" onclick="sb.auth.signOut().then(()=>{user=null;profile=null;go('me')})">خروج</button>`:''}`}
+async function follow(uid,b){if(!user)return toast('اول وارد شو');const was=b.dataset.f=='1';b.disabled=true;
+  const r=was?await sb.from('follows').delete().eq('follower_id',user.id).eq('following_id',uid):await sb.from('follows').insert({following_id:uid});
+  b.disabled=false;if(r.error)return toast(r.error.message);
+  const n=+b.dataset.n+(was?-1:1);b.dataset.n=n;b.dataset.f=was?0:1;$('#fc').textContent=fa(n);b.textContent=was?'دنبال کردن':'دنبال می‌کنی ✓';b.classList.toggle('ghost',!was)}
+function editP(){sheet(`<h3>ویرایش پروفایل</h3><label class="up" style="height:100px"><span id="ap">${av(profile,64)}</span><input type="file" accept="image/*" id="af" hidden></label><input id="un" value="${esc(profile?.username)}" placeholder="نام کاربری" dir="ltr"><textarea id="bi" rows="3" maxlength="150" placeholder="بیو">${esc(profile?.bio)}</textarea><button class="btn" onclick="saveP()">ذخیره</button>`);
+  $('#af').onchange=e=>{af=e.target.files[0];if(af)$('#ap').innerHTML=`<img src="${URL.createObjectURL(af)}" style="width:72px;height:72px;border-radius:50%">`}}
+async function saveP(){try{let avatar_url=profile?.avatar_url;if(af)avatar_url=await upload(await comp(af,400),'av');
+  const {error}=await sb.from('profiles').update({username:$('#un').value.trim(),bio:$('#bi').value.trim(),avatar_url}).eq('id',user.id);if(error)throw error;
+  af=null;await init();toast('ذخیره شد ✓');openUser(user.id)}catch(e){toast(e.message)}}
 
-// ===== analytics: تحلیلگر (برای جدا کردن در m.html: href:'m.html' را به آیتم stats در App.nav برگردان) =====
-App.reg('stats',async()=>{$('#v').innerHTML=SK;
-  const [a,r]=await Promise.all([sb.rpc('my_analytics'),sb.from('posts').select('*').eq('user_id',App.user.id).order('views',{ascending:false})]);
-  if(a.error)return $('#v').innerHTML=`<div class="msg">${esc(a.error.message)}<br>فایل setup.sql را اجرا کن</div>`;
-  const d=a.data,P=r.data||[],V=P.reduce((s,p)=>s+p.views,0),L=P.reduce((s,p)=>s+p.likes,0),rate=V?((L+d.comments)/V*100).toFixed(1):0,w=d.daily.reduce((s,x)=>s+x.views,0),
-  mx=Math.max(1,...d.daily.flatMap(x=>[x.views,x.likes])),best=[...d.daily].sort((x,y)=>y.views-x.views)[0],dn=(x,o)=>new Date(x+'T00:00:00').toLocaleDateString('fa-IR',o);
-  $('#v').innerHTML=`<div class="pad"><div class="stats"><div><b>${fa(V)}</b>بازدید کل</div><div><b>${fa(L)}</b>پسند</div><div><b>${fa(d.comments)}</b>نظر</div><div><b>${fa(rate)}٪</b>تعامل</div></div>
-  <div class="stats" style="grid-template-columns:repeat(3,1fr);margin-top:0"><div><b>${fa(d.followers)}</b>فالوور</div><div><b>${fa(d.following)}</b>فالوینگ</div><div><b>${fa(w)}</b>بازدید ۷ روز</div></div>
-  <div class="card pad" style="padding-top:12px"><b>۷ روز اخیر</b> <span class="mu">🔵 بازدید 🔴 پسند</span><div class="bars">${d.daily.map(x=>`<div><i style="height:${x.views/mx*100}%"></i><i class="b2" style="height:${x.likes/mx*100}%"></i><em>${dn(x.day,{weekday:'short'})}</em></div>`).join('')}</div>
-  <div class="mu" style="padding-bottom:12px">${best&&best.views?`💡 بهترین روز: ${dn(best.day,{weekday:'long'})} با ${fa(best.views)} بازدید`:'💡 هنوز داده کافی نیست'}</div></div></div>
-  <h3>پربازدیدترین پست‌ها</h3><div class="card" style="margin:0 14px">${P.slice(0,5).map(p=>`<div class="row"><div class="th ${p.image_url?'':esc(p.style)}">${p.image_url?`<img src="${esc(p.image_url)}">`:''}</div><div style="flex:1">${esc((p.caption||'پست تصویری').slice(0,40))}</div><span class="mu">👁 ${fa(p.views)} · ❤ ${fa(p.likes)}</span></div>`).join('')||'<div class="msg">پستی نیست</div>'}</div>`});
+// ---------- تحلیلگر ----------
+async function stats(){if(!user)return authForm();$('#v').innerHTML=SK;
+  const [a,r]=await Promise.all([sb.rpc('my_analytics'),sb.from('posts').select('*').eq('user_id',user.id).order('views',{ascending:false})]);
+  if(a.error)return $('#v').innerHTML=`<div class="msg">${esc(a.error.message)}<br>فایل setup.sql را دوباره اجرا کن</div>`;
+  const d=a.data,P=r.data||[],V=P.reduce((s,p)=>s+p.views,0),L=P.reduce((s,p)=>s+p.likes,0),rate=V?((L+d.comments)/V*100).toFixed(1):0,
+  w=d.daily.reduce((s,x)=>s+x.views,0),mx=Math.max(1,...d.daily.flatMap(x=>[x.views,x.likes])),best=[...d.daily].sort((x,y)=>y.views-x.views)[0],
+  dn=(x,o)=>new Date(x+'T00:00:00').toLocaleDateString('fa-IR',o);
+  $('#v').innerHTML=`<h3>تحلیل عملکرد</h3>
+  <div class="stats"><div><b>${fa(V)}</b>بازدید کل</div><div><b>${fa(L)}</b>لایک</div><div><b>${fa(d.comments)}</b>نظر</div><div><b>${fa(rate)}٪</b>تعامل</div></div>
+  <div class="stats" style="margin-top:0;grid-template-columns:repeat(3,1fr)"><div><b>${fa(d.followers)}</b>فالوور</div><div><b>${fa(d.following)}</b>فالوینگ</div><div><b>${fa(w)}</b>بازدید ۷ روز</div></div>
+  <div class="card" style="padding:14px"><b style="font-size:14px">۷ روز اخیر</b> <span class="mu">🟣 بازدید 🩷 لایک</span>
+  <div class="bars">${d.daily.map(x=>`<div><i style="height:${x.views/mx*100}%"></i><i class="b2" style="height:${x.likes/mx*100}%"></i><em>${dn(x.day,{weekday:'short'})}</em></div>`).join('')}</div>
+  <div class="mu">${best&&best.views?`💡 بهترین روز: ${dn(best.day,{weekday:'long'})} با ${fa(best.views)} بازدید`:'💡 هنوز داده کافی نیست؛ پست بگذار و صبر کن'}</div></div>
+  <h3>پربازدیدترین پست‌ها</h3><div class="card">${P.slice(0,5).map(p=>`<div class="row"><div class="th ${p.image_url?'':esc(p.style)}">${p.image_url?`<img src="${esc(p.image_url)}">`:''}</div><div style="flex:1;font-size:13px">${esc((p.caption||'پست تصویری').slice(0,40))}</div><small class="mu">👁 ${fa(p.views)} ❤ ${fa(p.likes)}</small></div>`).join('')||'<div class="msg">پستی نیست</div>'}</div>`}
 
-// ===== app: روتر و راه‌اندازی =====
-App.home=true;
-function route(){if(!App.user)return;closeSheet();$('#q').value='';const h=location.hash.slice(1)||'explore',m=h.match(/^u(.+)/);
-  document.body.classList.toggle('prof',!!m||h=='me');buildNav(m?(m[1]==App.user.id?'me':''):h);scrollTo(0,0);
-  if(m)openUser(m[1]);else(App.modules[h]||App.modules.explore)()}
-addEventListener('hashchange',route);
-document.addEventListener('click',e=>{if(!e.target.closest('.mn'))document.querySelectorAll('.menu.show').forEach(m=>m.classList.remove('show'))});
-(async()=>{$('.sb').insertAdjacentHTML('afterbegin',I('search'));let t;$('#q').oninput=e=>{clearTimeout(t);t=setTimeout(()=>doSearch(e.target.value),350)};
-  buildNav('explore');$('#v').innerHTML=SK;const err=await startSession();
-  if(err)return $('#v').innerHTML=/fetch|network/i.test(err)?`<div class="msg">اتصال به Supabase برقرار نشد.<br>این فایل داخل پیش‌نمایش چت اجازه اتصال ندارد؛<br>آن را دانلود کن و روی هاست خودت یا مستقیم در Chrome گوشی باز کن.</div>`:`<div class="msg">ورود مهمان فعال نیست:<br>${esc(err)}<br><br>در Supabase برو به Authentication ← Sign In / Providers و گزینه <b>Allow anonymous sign-ins</b> را روشن کن.</div>`;
-  route()})();
+init().then(()=>go('explore'));
 </script>
-</body></html>
+</body>
+</html>
