@@ -45,8 +45,9 @@ nav a.on::before{content:"";position:absolute;top:-1px;width:28px;height:3px;bor
 .cf{display:flex;gap:6px;align-items:center;padding:6px 12px;border-top:1px solid var(--bd)}.cf input{flex:1;border:0;outline:0;background:var(--sf);border-radius:20px;padding:10px 14px}
 .msg{text-align:center;color:var(--mu);padding:40px 14px;line-height:2}
 .row{display:flex;gap:12px;align-items:center;padding:10px 14px;cursor:pointer}
-.ptop{display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:800;margin:10px 0 14px}
-.pr{display:flex;align-items:center;gap:20px}.ring{padding:3px;border-radius:50%;background:var(--g)}.ring .av{border:3px solid var(--bg)}
+.prof header.top{display:none}.ptop{position:sticky;top:0;z-index:7;background:var(--bg);display:flex;justify-content:space-between;align-items:center;font-size:19px;font-weight:800;padding:calc(8px + env(safe-area-inset-top)) 8px 8px 14px;border-bottom:1px solid var(--bd)}.ptop span{display:flex;align-items:center;gap:4px}.ptop .i{width:26px;height:26px}
+.dash{display:flex;gap:12px;align-items:center;background:var(--sf);border-radius:12px;padding:10px 12px;margin-top:12px}.dash b{font-size:13px}
+.pr{display:flex;align-items:center;gap:20px;margin-top:14px}.ring{padding:3px;border-radius:50%;background:var(--g)}.ring .av{border:3px solid var(--bg)}
 .pst{flex:1;display:flex;justify-content:space-around;text-align:center;font-size:12px}.pst b{display:block;font-size:18px}.pst div{cursor:pointer}
 .nm{margin:12px 0 4px;font-weight:800}.bio{line-height:1.8;white-space:pre-line}
 .pb{display:flex;gap:8px;margin:14px 0}.pb .btn{flex:1;padding:8px;font-size:13px}
@@ -82,7 +83,7 @@ const SK='<div class="sk"></div><div class="sk"></div>';
 const PATH={explore:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',add:'<rect x="3" y="3" width="18" height="18" rx="6"/><path d="M12 8v8M8 12h8"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
 heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',comment:'<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z"/>',send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',bookmark:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
 more:'<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',close:'<path d="M18 6 6 18M6 6l12 12"/>',trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',flag:'<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>',back:'<path d="M5 12h14M13 6l6 6-6 6"/>',
-grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>'};
+menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>'};
 const I=(n,o={})=>`<svg class="i" viewBox="0 0 24 24" fill="${o.f?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${PATH[n]}</svg>`;
 const av=(p,s=36)=>`<div class="av" style="width:${s}px;height:${s}px;font-size:${s/2.3}px">${p?.avatar_url?`<img src="${esc(p.avatar_url)}">`:esc((p?.username||'?')[0]).toUpperCase()}</div>`;
 
@@ -186,12 +187,14 @@ async function openUser(uid){closeSheet();$('#v').innerHTML=SK;const own=uid==Ap
     sb.from('follows').select('*',{count:'exact',head:true}).eq('follower_id',uid),
     own?{data:[]}:sb.from('follows').select('*').eq('follower_id',App.user.id).eq('following_id',uid)]);
   const P=ps.data||[],u=pr.data||{},isF=!!fl.data?.length;await prep(P);PR={P};
-  $('#v').innerHTML=`<div class="pad"><div class="ptop">${own?'':`<button class="ic" onclick="history.back()">${I('back')}</button>`}<b>${esc(u.username)}</b>${own?`<button class="ic" onclick="location.hash='add'">${I('add')}</button>`:'<span></span>'}</div>
-  <div class="pr"><div class="ring">${av(u,84)}</div><div class="pst"><div><b>${fa(P.length)}</b>پست</div><div onclick="lst('${uid}','followers')"><b id="fc">${fa(f1.count)}</b>فالوور</div><div onclick="lst('${uid}','following')"><b>${fa(f2.count)}</b>فالوینگ</div></div></div>
+  const V=P.reduce((x,p)=>x+p.views,0);
+  $('#v').innerHTML=`<div class="ptop">${own?`<b>${esc(u.username)}</b><span><button class="ic" onclick="location.hash='add'">${I('add')}</button><button class="ic" onclick="menu()">${I('menu')}</button></span>`:`<span><button class="ic" onclick="history.back()">${I('back')}</button><b>${esc(u.username)}</b></span><span></span>`}</div>
+  <div class="pad"><div class="pr"><div class="ring">${av(u,84)}</div><div class="pst"><div><b>${fa(P.length)}</b>پست</div><div onclick="lst('${uid}','followers')"><b id="fc">${fa(f1.count)}</b>فالوور</div><div onclick="lst('${uid}','following')"><b>${fa(f2.count)}</b>فالوینگ</div></div></div>
   <div class="nm">${esc(u.full_name||u.username)}</div><div class="bio">${esc(u.bio||'')}</div>
-  <div class="pb">${own?`<button class="btn g" onclick="editP()">ویرایش پروفایل</button><button class="btn g" onclick="shareP('${uid}')">اشتراک</button><a class="btn g" style="text-align:center" href="#stats">آمار</a>`
-  :`<button class="btn ${isF?'g':''}" data-f="${isF?1:0}" data-n="${f1.count||0}" onclick="follow('${uid}',this)">${isF?'دنبال می‌کنی ✓':'دنبال کردن'}</button><button class="btn g" onclick="shareP('${uid}')">اشتراک پروفایل</button>`}</div></div>
-  <div class="pt"><button data-w="g" class="on" onclick="grid('g')">${I('grid')}</button>${own?`<button data-w="s" onclick="grid('s')">${I('bookmark')}</button>`:''}</div><div class="gr" id="gr"></div>`;grid('g')}
+  <div class="pb">${own?`<button class="btn g" onclick="editP()">ویرایش پروفایل</button><button class="btn g" onclick="shareP('${uid}')">اشتراک پروفایل</button>`
+  :`<button class="btn ${isF?'g':''}" data-f="${isF?1:0}" data-n="${f1.count||0}" onclick="follow('${uid}',this)">${isF?'دنبال می‌کنی ✓':'دنبال کردن'}</button><button class="btn g" onclick="shareP('${uid}')">اشتراک پروفایل</button>`}</div>
+  ${own?`<a class="dash" href="#stats" style="margin:0 0 12px">${I('stats')}<div><b>داشبورد حرفه‌ای</b><div class="mu">${fa(V)} بازدید کل · برای دیدن آمار بزن</div></div></a>`:''}</div>
+  <div class="pt"><button data-w="g" class="on" onclick="grid('g')">${I('grid')}</button>${own?`<button data-w="s" onclick="grid('s')">${I('bookmark')}</button>`:''}</div><div class="gr" id="gr"></div>`;scrollTo(0,0);grid('g')}
 async function grid(w){document.querySelectorAll('.pt button').forEach(b=>b.classList.toggle('on',b.dataset.w==w));let L=PR.P;
   if(w=='s'){const r=await sb.from('saves').select('posts('+PQ+')').eq('user_id',App.user.id).order('created_at',{ascending:false});L=(r.data||[]).map(x=>x.posts).filter(Boolean);await prep(L)}
   $('#gr').innerHTML=L.map(tile).join('')||`<div class="msg" style="grid-column:1/-1">${w=='s'?'چیزی ذخیره نکرده‌ای':'هنوز پستی نیست'}</div>`}
@@ -200,6 +203,7 @@ async function lst(uid,k){const f=k=='followers',r=await sb.from('follows').sele
 async function follow(uid,b){const was=b.dataset.f=='1';b.disabled=true;
   const r=was?await sb.from('follows').delete().eq('follower_id',App.user.id).eq('following_id',uid):await sb.from('follows').insert({following_id:uid});
   b.disabled=false;if(r.error)return toast(r.error.message);const n=+b.dataset.n+(was?-1:1);b.dataset.n=n;b.dataset.f=was?0:1;$('#fc').textContent=fa(n);b.textContent=was?'دنبال کردن':'دنبال می‌کنی ✓';b.classList.toggle('g',!was)}
+const menu=()=>sheet(`<h3>گزینه‌ها</h3><div class="row" onclick="editP()">${I('user')}<b>ویرایش پروفایل</b></div><a class="row" href="#stats">${I('stats')}<b>آمار و تحلیل</b></a><div class="row" onclick="closeSheet();grid('s')">${I('bookmark')}<b>ذخیره‌شده‌ها</b></div><div class="row" onclick="shareP('${App.user.id}')">${I('send')}<b>اشتراک پروفایل</b></div>`);
 async function shareP(uid){const url=location.href.split('#')[0]+'#u'+uid;try{navigator.share?await navigator.share({title:'مینی‌گرام',url}):(await navigator.clipboard.writeText(url),toast('لینک پروفایل کپی شد'))}catch(e){}}
 function editP(){const p=App.profile;sheet(`<h3>ویرایش پروفایل</h3><label class="row" style="justify-content:center"><span id="ap">${av(p,72)}</span><input type="file" accept="image/*" id="af" hidden></label><div class="mu" style="text-align:center;margin-bottom:8px">تغییر عکس</div>
   <input class="in" id="fn" value="${esc(p.full_name)}" placeholder="نام"><input class="in" id="un" value="${esc(p.username)}" placeholder="نام کاربری" dir="ltr"><textarea class="in" id="bi" rows="3" maxlength="150" placeholder="بیو">${esc(p.bio)}</textarea><div class="pad"><button class="btn w" style="margin-top:14px" onclick="saveP()">ذخیره</button></div>`);
@@ -222,14 +226,14 @@ App.reg('stats',async()=>{$('#v').innerHTML=SK;
 
 // ===== app: روتر و راه‌اندازی =====
 App.home=true;
-function route(){closeSheet();$('#q').value='';const h=location.hash.slice(1)||'explore',m=h.match(/^u(.+)/);
-  buildNav(m?(m[1]==App.user.id?'me':''):h);scrollTo(0,0);
+function route(){if(!App.user)return;closeSheet();$('#q').value='';const h=location.hash.slice(1)||'explore',m=h.match(/^u(.+)/);
+  document.body.classList.toggle('prof',!!m||h=='me');buildNav(m?(m[1]==App.user.id?'me':''):h);scrollTo(0,0);
   if(m)openUser(m[1]);else(App.modules[h]||App.modules.explore)()}
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{if(!e.target.closest('.mn'))document.querySelectorAll('.menu.show').forEach(m=>m.classList.remove('show'))});
 (async()=>{$('.sb').insertAdjacentHTML('afterbegin',I('search'));let t;$('#q').oninput=e=>{clearTimeout(t);t=setTimeout(()=>doSearch(e.target.value),350)};
   buildNav('explore');$('#v').innerHTML=SK;const err=await startSession();
-  if(err)return $('#v').innerHTML=`<div class="msg">ورود مهمان فعال نیست:<br>${esc(err)}<br><br>در Supabase برو به Authentication ← Sign In / Providers و گزینه <b>Allow anonymous sign-ins</b> را روشن کن.</div>`;
+  if(err)return $('#v').innerHTML=/fetch|network/i.test(err)?`<div class="msg">اتصال به Supabase برقرار نشد.<br>این فایل داخل پیش‌نمایش چت اجازه اتصال ندارد؛<br>آن را دانلود کن و روی هاست خودت یا مستقیم در Chrome گوشی باز کن.</div>`:`<div class="msg">ورود مهمان فعال نیست:<br>${esc(err)}<br><br>در Supabase برو به Authentication ← Sign In / Providers و گزینه <b>Allow anonymous sign-ins</b> را روشن کن.</div>`;
   route()})();
 </script>
 </body></html>
